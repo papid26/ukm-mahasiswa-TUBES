@@ -74,4 +74,4 @@ sesuai kreativitas masing-masing, selama fungsionalitas umum dan khusus tetap te
 |C| | |---->|C| | |---->|C| | |---->|C| | |
 -------     -------     -------     -------
 
- ```text
+ ```
