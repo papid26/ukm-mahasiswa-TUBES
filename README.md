@@ -22,7 +22,7 @@ Mahasiswa dapat bergabung dengan banyak komunitas/UKM, dan satu komunitas memili
 
 
 
-# Ketentuan umum yang berlaku pada setiap topik
+# PENTING! - Ketentuan umum yang berlaku pada setiap topik
 Setiap topik wajib memakai dua struktur data: Binary Search Tree (BST) dan Multi Linked-List (MLL) dengan model yang sudah ditetapkan (MLL-00, MLL-01, atau MLL-02). Fungsionalitas di bawah ini berlaku umum untuk semua topik, sedangkan fungsionalitas khusus dicantumkan per topik.
 
 ## Fungsi umum MLL
@@ -48,3 +48,32 @@ Setiap topik wajib memakai dua struktur data: Binary Search Tree (BST) dan Multi
 ## Ruang Eksplorasi
 Setiap topik dilengkapi 2–3 fungsionalitas saran yang sifatnya opsional. Saran tersebut tidak membatasi eksplorasi: kelompok dipersilakan menambah fitur lain
 sesuai kreativitas masing-masing, selama fungsionalitas umum dan khusus tetap terpenuhi. Kelompok juga dipersilakan membuat antarmuka (UI) yang lebih menarik, Daftar Topik Tugas Besar Struktur Data Page 1 of 10 misalnya menu interaktif, tampilan tabel yang rapi di konsol, atau UI grafis. Jika UI membutuhkan library di luar ketentuan, konsultasikan terlebih dahulu dengan dosen pengampu.
+
+# Interpretasi MLL-01
+                                List Parent
+┌────┐    ┌────┬───┬──┐     ┌────┬───┬──┐     ┌────┬───┬──┐     ┌────┬───┬──┐
+│    │───►│ P1 │   │  │────►│ P2 │   │  │────►│ P3 │   │  │────►│ P4 │   │  │
+└────┘    └────┴─┬─┴──┘     └────┴─┬─┴──┘     └────┴───┴──┘     └────┴─┬─┴──┘
+                 │                 │                                   │
+                 ▼                 ▼                                   ▼
+               ┌───┐             ┌───┐                               ┌───┐
+            ┌──┤   │       ┌─────┤   │                   ┌───────────┤   │
+            │  ├───┤       │     ├───┤                   │           ├───┤
+            │  └─┬─┘       │     └───┘                   │           └─┬─┘
+            │    │         │                             │             │
+            │    ▼         │                             │             ▼
+            │  ┌───┐       │                             │           ┌───┐
+            │  │   ├───────┼─┐                           │           │   ├──┐
+            │  ├───┤       │ │                           │           ├───┤  │
+            │  └─┬─┘       │ │                           │           └───┘  │
+            │    │         │ │                           │                  │
+            │    ▼         │ │                           │                  │
+            │  ┌───┐       │ │                           │                  │
+            │  │   ├───────┼─┼────────────┐              │                  │
+            │  ├───┤       │ │            │              │                  │
+            │  └───┘       │ │            │              │                  │
+            ▼              ▼ ▼            ▼              ▼                  ▼
+┌────┐    ┌────┬──┐      ┌────┬──┐      ┌────┬──┐      ┌────┬──┐      ┌────┬──┐
+│    │───►│ M1 │  │─────►│ M2 │  │─────►│ M3 │  │─────►│ M4 │  │─────►│ M5 │  │
+└────┘    └────┴──┘      └────┴──┘      └────┴──┘      └────┴──┘      └────┴──┘
+                                 List Child
