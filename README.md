@@ -52,6 +52,7 @@ Setiap topik dilengkapi 2–3 fungsionalitas saran yang sifatnya opsional. Saran
 sesuai kreativitas masing-masing, selama fungsionalitas umum dan khusus tetap terpenuhi. Kelompok juga dipersilakan membuat antarmuka (UI) yang lebih menarik, Daftar Topik Tugas Besar Struktur Data Page 1 of 10 misalnya menu interaktif, tampilan tabel yang rapi di konsol, atau UI grafis. Jika UI membutuhkan library di luar ketentuan, konsultasikan terlebih dahulu dengan dosen pengampu.
 
 # Interpretasi MLL-01
+```text
 -------     -------     -------     -------
 |P| | |---->|P| | |---->|P| | |---->|P| | |
 -------     -------     -------     -------
@@ -72,4 +73,5 @@ sesuai kreativitas masing-masing, selama fungsionalitas umum dan khusus tetap te
 -------     -------     -------     -------
 |C| | |---->|C| | |---->|C| | |---->|C| | |
 -------     -------     -------     -------
- 
+
+ ```text
