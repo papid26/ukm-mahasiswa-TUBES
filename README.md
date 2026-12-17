@@ -53,16 +53,17 @@ sesuai kreativitas masing-masing, selama fungsionalitas umum dan khusus tetap te
 
 # Interpretasi MLL-01
 ```text
+                PARENT
 -------     -------     -------     -------
-|P| | |---->|P| | |---->|P| | |---->|P| | |
+|P| | |---->|P| | |---->|P| | |---->|P| | |     
 -------     -------     -------     -------
    |           |           |           |
  -----       -----       -----       -----
- | R |---    | R |       | R |       | R |
- -----  |    -----       -----       -----
+ | R |---    | R |       | R |       | R |     
+ -----  |    -----       -----       -----    
    |    |      |           |
  -----  |    -----       -----
- | R |-----  | R |----   | R |----------
+ | R |-----  | R |----   | R |----------    RELASI
  -----  | |  -----   |   -----         |
    |    | |          |                 |
  -----  | |          |                 |
@@ -73,5 +74,6 @@ sesuai kreativitas masing-masing, selama fungsionalitas umum dan khusus tetap te
 -------     -------     -------     -------
 |C| | |---->|C| | |---->|C| | |---->|C| | |
 -------     -------     -------     -------
+                CHILD
 
  ```
