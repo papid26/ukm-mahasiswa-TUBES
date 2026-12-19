@@ -135,11 +135,12 @@ void displayList(listMahasiswa l){
 
 void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
     int terbanyak,count;
-    adrKomunitas o;
+    adrKomunitas o,elmAnggotaTerbanyak;
     adrMahasiswa p;
     adrRelasi q;
 
     o = k.first;
+    terbanyak = 0;
 
     while (o != nullptr)
     {
@@ -160,6 +161,13 @@ void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
 
             p = p->next;
         }
+
+        if (count > terbanyak)
+        {
+            terbanyak = count;
+            elmAnggotaTerbanyak = o;
+        }
+        
         cout << o->info.nama << " memiliki " << count << " anggota" << endl;
         o = o->next;
     }
