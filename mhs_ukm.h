@@ -67,14 +67,17 @@ struct listKomunitas
 
 // FUNGSIONALITAS UMUM
 void createListMahasiswa(listMahasiswa &l);
+void createListKomunitas(listKomunitas &l);
+adrMahasiswa createElmMahasiswa(string nama, string nim, string prodi, int angkatan);
+adrKomunitas createElmKomunitas(string nama,string kode, string kategori);
+
 bool isEmptyMahasiswa(listMahasiswa l);
 bool isEmptyKomunitas(listKomunitas p);
-
-adrMahasiswa createElmMahasiswa(string nama, string nim);
-adrKomunitas createElmKomunitas(string nama,string kode);
+bool isEmptyRelasi(adrMahasiswa p);
 
 void addMahasiswa(listMahasiswa &l,adrMahasiswa p);
 void addKomunitas(adrMahasiswa &p, adrKomunitas q);
+void addRelasi(adrMahasiswa &p, adrRelasi q);
 
 adrMahasiswa searchMahasiswa(listMahasiswa l,string nim);
 void displayList(listMahasiswa l);

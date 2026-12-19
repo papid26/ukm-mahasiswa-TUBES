@@ -9,32 +9,40 @@ bool isEmptyMahasiswa(listMahasiswa l){
     return l.first == nullptr && l.last == nullptr;
 }
 
+bool isEmptyKomunitas(listKomunitas k){
+    return k.first == nullptr && k.last == nullptr;
+}
 
-bool isEmptyKomunitas(adrMahasiswa p){
+bool isEmptyRelasi(adrMahasiswa p){
     return p->firstRelasi == nullptr;
 }
 
-adrMahasiswa createElmMahasiswa(string nama, string nim){
+adrMahasiswa createElmMahasiswa(string nama, string nim, string prodi, int angkatan){
     adrMahasiswa p = new elmMahasiswa;
 
     p->info.nama = nama;
     p->info.nim = nim;
+    p->info.prodi = prodi;
+    p->info.angkatan = angkatan;
     p->next = nullptr;
     p->prev = nullptr;
 
     return p;
 }
 
-adrKomunitas createElmKomunitas(string nama,string kode){
+adrKomunitas createElmKomunitas(string nama,string kode, string kategori){
     adrKomunitas p = new elmKomunitas;
 
     p->info.nama = nama;
     p->info.kode = kode;
+    p->info.kategori = kategori;
     p->next = nullptr;
     p->prev = nullptr;
 
     return p;
 }
+
+
 
 void addMahasiswa(listMahasiswa &l,adrMahasiswa p){
     if (isEmptyMahasiswa(l))
@@ -59,6 +67,26 @@ void addKomunitas(listKomunitas &l, adrKomunitas q){
         l.last->next = q;
         l.last = q;
     }
+}
+
+
+void addRelasi(adrMahasiswa &p, adrRelasi q){
+    adrRelasi temp;
+
+    if (isEmptyRelasi(p))
+    {
+        p->firstRelasi = q;
+    } else {
+        temp = p->firstRelasi;
+        while (temp != nullptr && temp->next != nullptr)
+        {
+            temp = temp->next;
+        }
+        temp->next = q;
+        q->prev = temp;
+        
+    }
+    
 }
 
 adrMahasiswa searchMahasiswa(listMahasiswa l,string nim){
@@ -104,9 +132,6 @@ void displayList(listMahasiswa l){
     
 }
 
-void hitungAnggotaKomunitas(listKomunitas k, listMahasiswa l){
-    
-}
 
 void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
     int terbanyak,count;
@@ -118,6 +143,8 @@ void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
 
     while (o != nullptr)
     {
+        count = 0;
+
         p = l.first;
         while (p!=nullptr)
         {
@@ -133,6 +160,7 @@ void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
 
             p = p->next;
         }
+        cout << o->info.nama << " memiliki " << count << " anggota";
         o = o->next;
     }
     
