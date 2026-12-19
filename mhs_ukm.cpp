@@ -104,8 +104,38 @@ void displayList(listMahasiswa l){
     
 }
 
-void komunitasAnggotaTerbanyak(listKomunitas l){
-      
+void hitungAnggotaKomunitas(listKomunitas k, listMahasiswa l){
+    
+}
+
+void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
+    int terbanyak,count;
+    adrKomunitas o;
+    adrMahasiswa p;
+    adrRelasi q;
+
+    o = k.first;
+
+    while (o != nullptr)
+    {
+        p = l.first;
+        while (p!=nullptr)
+        {
+            q = p->firstRelasi;
+            while (q!= nullptr)
+            {
+                if (q->komunitas == o)
+                {
+                    count = count + 1;
+                }
+                q = q->next;
+            }
+
+            p = p->next;
+        }
+        o = o->next;
+    }
+    
 }
 
 
