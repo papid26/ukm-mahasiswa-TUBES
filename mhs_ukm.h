@@ -1,0 +1,91 @@
+#ifndef MHS_UKM_H_INCLUDED
+#define MHS_UKM_H_INCLUDED
+
+#include <iostream>
+using namespace std;
+
+typedef struct elmMahasiswa *adrMahasiswa;
+typedef struct elmKomunitas *adrKomunitas;
+typedef struct elmRelasi *adrRelasi;
+
+struct Mahasiswa
+{
+    string nama;
+    string nim;
+    string prodi;
+    int angkatan;
+};
+
+struct Komunitas
+{
+    string kode;
+    string nama;
+    string kategori;
+};
+
+struct Relasi
+{
+    string jabatan;
+    string poin_keaktifan;
+};
+
+struct elmMahasiswa
+{
+    Mahasiswa info;
+    adrMahasiswa next;
+    adrMahasiswa prev;
+    adrRelasi firstRelasi;
+};
+
+struct elmKomunitas
+{
+    Komunitas info;
+    adrKomunitas next;
+    adrKomunitas prev;
+};
+
+struct elmRelasi
+{
+    Relasi info;
+    adrRelasi next;
+    adrRelasi prev;
+};
+
+
+struct listMahasiswa
+{
+    adrMahasiswa first;
+    adrMahasiswa last;
+};
+
+struct listKomunitas
+{
+    adrKomunitas first;
+    adrKomunitas last;
+};
+
+
+void createListMahasiswa(listMahasiswa &l);
+bool isEmptyMahasiswa(listMahasiswa l);
+bool isEmptyKomunitas(listKomunitas p);
+
+adrMahasiswa createElmMahasiswa(string nama, string nim);
+adrKomunitas createElmKomunitas(string nama,string kode);
+
+void addMahasiswa(listMahasiswa &l,adrMahasiswa p);
+void addKomunitas(adrMahasiswa &p, adrKomunitas q);
+
+adrMahasiswa searchMahasiswa(listMahasiswa l,string nim);
+void displayList(listMahasiswa l);
+
+
+#endif
+
+// adrKomunitas searchKomunitas(adrMahasiswa p,string kode);
+// void addKomunitasToAllMahasiswa(listMahasiswa l,string nama, string kode);
+// void removeKomunitasFromAllMahasiswa(listMahasiswa l,string kode);
+// int countKomunitas(adrMahasiswa p);
+// adrMahasiswa getTopMahasiswa(listMahasiswa l);
+
+
+
