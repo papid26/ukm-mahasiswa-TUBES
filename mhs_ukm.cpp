@@ -160,7 +160,7 @@ void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
 
             p = p->next;
         }
-        cout << o->info.nama << " memiliki " << count << " anggota";
+        cout << o->info.nama << " memiliki " << count << " anggota" << endl;
         o = o->next;
     }
     
