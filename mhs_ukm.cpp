@@ -104,6 +104,10 @@ void displayList(listMahasiswa l){
     
 }
 
+void komunitasAnggotaTerbanyak(listKomunitas l){
+      
+}
+
 
 
 // adrKomunitas searchKomunitas(adrMahasiswa p, string kode){

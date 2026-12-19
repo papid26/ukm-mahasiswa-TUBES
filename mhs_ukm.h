@@ -49,6 +49,7 @@ struct elmRelasi
     Relasi info;
     adrRelasi next;
     adrRelasi prev;
+    adrKomunitas komunitas;
 };
 
 
@@ -64,7 +65,7 @@ struct listKomunitas
     adrKomunitas last;
 };
 
-
+// FUNGSIONALITAS UMUM
 void createListMahasiswa(listMahasiswa &l);
 bool isEmptyMahasiswa(listMahasiswa l);
 bool isEmptyKomunitas(listKomunitas p);
@@ -77,6 +78,13 @@ void addKomunitas(adrMahasiswa &p, adrKomunitas q);
 
 adrMahasiswa searchMahasiswa(listMahasiswa l,string nim);
 void displayList(listMahasiswa l);
+
+
+
+
+// FUNGSIONALITAS KHUSUS
+void komunitasAnggotaTerbanyak(listKomunitas l);
+
 
 
 #endif
