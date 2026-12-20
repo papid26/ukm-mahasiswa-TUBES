@@ -43,6 +43,18 @@ adrKomunitas createElmKomunitas(string nama,string kode, string kategori){
 }
 
 
+adrRelasi createElmRelasi(string jabatan,int poin){
+    adrRelasi p = new elmRelasi;
+
+    p->info.jabatan = jabatan;
+    p->info.poin_keaktifan = poin;
+    p->next = nullptr;
+    p->prev = nullptr;
+
+    return p;
+}
+
+
 
 void addMahasiswa(listMahasiswa &l,adrMahasiswa p){
     if (isEmptyMahasiswa(l))

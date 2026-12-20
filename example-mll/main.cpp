@@ -30,8 +30,16 @@ int main(){
         cin >> kode;
         cout << "Masukkan nim mahasiswa yang ingin diinputkan: ";
         cin >> nim;
+
         q = createElmCourse(nama,kode);
         p = searchStudent(l, nim);
+        
+        if (p == false)
+        {
+            cout << "Mahasiswa dengan nim " << nim << " tidak ditemukan" << endl;
+            continue;
+        }
+        
         addCourse(p,q);
     }
 
@@ -59,11 +67,7 @@ int main(){
     // q = searchCourse(p, "A101");
 
 
-    // if (p != nullptr && q != nullptr) {
-    //     cout << "mahasiswa " << p->info.nama << " mengambil mata kuliah " << q->info.nama << endl;
-    // } else {
-    //     cout << "Data mahasiswa / Matkol tidak ditemukan" << endl;
-    // }
+    //
 
     // p = getTopStudent(l);
     // if (p != nullptr) {

@@ -26,7 +26,7 @@ struct Komunitas
 struct Relasi
 {
     string jabatan;
-    string poin_keaktifan;
+    int poin_keaktifan;
 };
 
 struct elmMahasiswa
@@ -70,6 +70,7 @@ void createListMahasiswa(listMahasiswa &l);
 void createListKomunitas(listKomunitas &l);
 adrMahasiswa createElmMahasiswa(string nama, string nim, string prodi, int angkatan);
 adrKomunitas createElmKomunitas(string nama,string kode, string kategori);
+adrRelasi createElmRelasi(string jabatan,int poin);
 
 bool isEmptyMahasiswa(listMahasiswa l);
 bool isEmptyKomunitas(listKomunitas p);
@@ -79,6 +80,7 @@ void addMahasiswa(listMahasiswa &l,adrMahasiswa p);
 void addKomunitas(adrMahasiswa &p, adrKomunitas q);
 void addRelasi(adrMahasiswa &p, adrRelasi q);
 
+void assignRelasiKomunitas(adrRelasi r, adrKomunitas q);
 adrMahasiswa searchMahasiswa(listMahasiswa l,string nim);
 void displayList(listMahasiswa l);
 
@@ -97,6 +99,4 @@ void komunitasAnggotaTerbanyak(listKomunitas l);
 // void removeKomunitasFromAllMahasiswa(listMahasiswa l,string kode);
 // int countKomunitas(adrMahasiswa p);
 // adrMahasiswa getTopMahasiswa(listMahasiswa l);
-
-
 
