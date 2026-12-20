@@ -77,11 +77,11 @@ bool isEmptyKomunitas(listKomunitas p);
 bool isEmptyRelasi(adrMahasiswa p);
 
 void addMahasiswa(listMahasiswa &l,adrMahasiswa p);
-void addKomunitas(adrMahasiswa &p, adrKomunitas q);
-void addRelasi(adrMahasiswa &p, adrRelasi q);
+void addKomunitas(listKomunitas &p, adrKomunitas q);
+void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o);
 
-void assignRelasiKomunitas(adrRelasi r, adrKomunitas q);
 adrMahasiswa searchMahasiswa(listMahasiswa l,string nim);
+adrKomunitas searchKomunitas(listKomunitas l,string nama);
 void displayList(listMahasiswa l);
 
 

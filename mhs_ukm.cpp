@@ -82,7 +82,7 @@ void addKomunitas(listKomunitas &l, adrKomunitas q){
 }
 
 
-void addRelasi(adrMahasiswa &p, adrRelasi q){
+void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o){
     adrRelasi temp;
 
     if (isEmptyRelasi(p))
@@ -95,6 +95,7 @@ void addRelasi(adrMahasiswa &p, adrRelasi q){
             temp = temp->next;
         }
         temp->next = q;
+        temp->komunitas = o;
         q->prev = temp;
         
     }
@@ -120,6 +121,25 @@ adrMahasiswa searchMahasiswa(listMahasiswa l,string nim){
     
 }
 
+adrKomunitas searchKomunitas(listKomunitas l,string nama){
+    adrKomunitas p,m;
+
+    p = l.first;
+    m = nullptr;
+
+    while (p != nullptr && m == nullptr)
+    {
+        if (p->info.nama == nama)
+        {
+            m = p;
+        }
+        p = p->next;
+        
+    }
+    return m;
+    
+}
+
 void displayList(listMahasiswa l){
     adrMahasiswa p;
     adrRelasi q;
@@ -134,7 +154,7 @@ void displayList(listMahasiswa l){
         q = p->firstRelasi;
         while (q != nullptr)
         {
-            cout << q->info.jabatan << " " << endl;
+            cout << q->info.jabatan << " -> " << q->komunitas << endl;
             q = q->next;
         }
         
@@ -185,63 +205,3 @@ void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
     }
     
 }
-
-
-
-// adrKomunitas searchKomunitas(adrMahasiswa p, string kode){
-//     adrKomunitas q,m;
-
-//     q = p->firstKomunitas;
-//     m = nullptr;
-
-//     while (q != nullptr && m == nullptr)
-//     {
-//         if (q->info.kode == kode)
-//         {
-//             m = q;
-//         }
-//         q = q->next;
-        
-//     }
-//     return m;
-    
-// }
-
-// adrMahasiswa getTopMahasiswa(listMahasiswa l){
-//     adrMahasiswa p,pmax;
-//     p = l.first;
-//     int count;
-
-//     count = countKomunitas(p);
-
-//     while (p != nullptr)
-//     {
-//         if (countKomunitas(p) > count)
-//         {
-//             pmax = p;
-//             count = countKomunitas(p);
-//         }
-        
-//         p = p->next;
-//     }
-//     return pmax;
-    
-// }
-
-// int countKomunitas(adrMahasiswa p){
-//     int count = 0;
-//     adrKomunitas q;
-
-//     q = p->firstKomunitas;
-//     while (q != nullptr)
-//     {
-//         count = count + 1;
-//         q = q->next;
-//     }
-//     return count;
-    
-// }
-
-
-
-
