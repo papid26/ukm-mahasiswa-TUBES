@@ -10,10 +10,6 @@ void createListKomunitas(listKomunitas &l) {
     l.first = nullptr;
     l.last = nullptr;
 }
-void createListKomunitas(listKomunitas &l){
-    l.first = nullptr;
-    l.last = nullptr;
-}
 
 bool isEmptyMahasiswa(listMahasiswa l){
     return l.first == nullptr && l.last == nullptr;
@@ -104,7 +100,6 @@ void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o){
     if (isEmptyRelasi(p))
     {
         p->firstRelasi = q;
-        q->komunitas = o;
     } else {
         temp = p->firstRelasi;
         while (temp != nullptr && temp->next != nullptr)
@@ -112,9 +107,7 @@ void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o){
             temp = temp->next;
         }
         temp->next = q;
-        temp->komunitas = o;
         q->prev = temp;
-        
     }
     
 }
@@ -221,6 +214,9 @@ void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
         cout << o->info.nama << " memiliki " << count << " anggota" << endl;
         o = o->next;
     }
+
+    cout << "Komunitas dengan anggota terbanyak: ";
+    cout << elmAnggotaTerbanyak->info.nama << endl;
     
 }
 

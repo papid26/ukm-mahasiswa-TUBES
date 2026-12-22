@@ -87,7 +87,7 @@ void displayList(listMahasiswa l);
 
 
 // FUNGSIONALITAS KHUSUS
-void komunitasAnggotaTerbanyak(listKomunitas l);
+void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l);
 
 typedef struct elmBST *adrBST;
 
