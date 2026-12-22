@@ -59,23 +59,22 @@ int main(){
         cout << "Masukkan nama komunitas yang diinginkan: ";
         cin >> nama_komunitas;
 
-        q = createElmRelasi(jabatan, poin);
         p = searchMahasiswa(l, nim);
         adrKom = searchKomunitas(k, nama_komunitas);
 
         if (p == nullptr)
         {
             cout << "Mahasiswa dengan nim " << nim << " tidak ditemukan" << endl;
-            continue;
         }
-
-        if (adrKom == nullptr)
+        else if (adrKom == nullptr)
         {
             cout << "Komunitas dengan nama " << nama_komunitas << " tidak ditemukan" << endl;
-            continue;
         }
-
-        addRelasi(p, q, adrKom);
+        else if (cekBatasKomunitas(p, adrKom))
+        {
+            q = createElmRelasi(jabatan, poin);
+            addRelasi(p, q, adrKom);
+        }
     }
     
     displayList(l);

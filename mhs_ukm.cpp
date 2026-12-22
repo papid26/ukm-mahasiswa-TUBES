@@ -275,3 +275,211 @@ void tampilkan5Mahasiswa(adrBST root, int &jumlah) {
         tampilkan5Mahasiswa(root->left, jumlah);
     }
 }
+
+int countKomunitas(adrMahasiswa p){
+    int count = 0;
+    if (p != nullptr)
+    {
+        adrRelasi q = p->firstRelasi;
+        while (q != nullptr)
+        {
+            count = count + 1;
+            q = q->next;
+        }
+    }
+    return count;
+}
+
+bool isSudahBergabung(adrMahasiswa p, adrKomunitas o){
+    bool found = false;
+    if (p != nullptr && o != nullptr)
+    {
+        adrRelasi q = p->firstRelasi;
+        while (q != nullptr && !found)
+        {
+            if (q->komunitas == o)
+            {
+                found = true;
+            }
+            q = q->next;
+        }
+    }
+    return found;
+}
+
+bool cekBatasKomunitas(adrMahasiswa p, adrKomunitas o){
+    bool boleh = false;
+    if (p != nullptr && o != nullptr)
+    {
+        if (countKomunitas(p) >= 3)
+        {
+            cout << "Gagal: Mahasiswa " << p->info.nama
+                 << " sudah mencapai batas maksimal 3 komunitas." << endl;
+        }
+        else if (isSudahBergabung(p, o))
+        {
+            cout << "Gagal: Mahasiswa " << p->info.nama
+                 << " sudah tergabung di komunitas " << o->info.nama << "." << endl;
+        }
+        else
+        {
+            boleh = true;
+        }
+    }
+    return boleh;
+}
+
+void deleteRelasi(adrMahasiswa &p, adrKomunitas o){
+    if (p != nullptr && o != nullptr)
+    {
+        adrRelasi q = p->firstRelasi;
+        adrRelasi target = nullptr;
+        while (q != nullptr && target == nullptr)
+        {
+            if (q->komunitas == o)
+            {
+                target = q;
+            }
+            q = q->next;
+        }
+
+        if (target != nullptr)
+        {
+            if (target == p->firstRelasi && target->next == nullptr)
+            {
+                p->firstRelasi = nullptr;
+            }
+            else if (target == p->firstRelasi)
+            {
+                p->firstRelasi = target->next;
+                p->firstRelasi->prev = nullptr;
+            }
+            else if (target->next == nullptr)
+            {
+                target->prev->next = nullptr;
+            }
+            else
+            {
+                target->prev->next = target->next;
+                target->next->prev = target->prev;
+            }
+
+            target->next = nullptr;
+            target->prev = nullptr;
+            target->komunitas = nullptr;
+            delete target;
+        }
+    }
+}
+
+void deleteMahasiswa(listMahasiswa &l, string nim){
+    adrMahasiswa p = searchMahasiswa(l, nim);
+    if (p != nullptr)
+    {
+        adrRelasi q = p->firstRelasi;
+        while (q != nullptr)
+        {
+            adrRelasi nextQ = q->next;
+            q->next = nullptr;
+            q->prev = nullptr;
+            q->komunitas = nullptr;
+            delete q;
+            q = nextQ;
+        }
+        p->firstRelasi = nullptr;
+
+        if (p == l.first && p == l.last)
+        {
+            l.first = nullptr;
+            l.last = nullptr;
+        }
+        else if (p == l.first)
+        {
+            l.first = p->next;
+            l.first->prev = nullptr;
+        }
+        else if (p == l.last)
+        {
+            l.last = p->prev;
+            l.last->next = nullptr;
+        }
+        else
+        {
+            p->prev->next = p->next;
+            p->next->prev = p->prev;
+        }
+
+        p->next = nullptr;
+        p->prev = nullptr;
+        delete p;
+    }
+}
+
+void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama){
+    adrKomunitas o = searchKomunitas(k, nama);
+    if (o != nullptr)
+    {
+        adrMahasiswa p = l.first;
+        while (p != nullptr)
+        {
+            adrRelasi q = p->firstRelasi;
+            while (q != nullptr)
+            {
+                adrRelasi nextQ = q->next;
+                if (q->komunitas == o)
+                {
+                    if (q == p->firstRelasi && q->next == nullptr)
+                    {
+                        p->firstRelasi = nullptr;
+                    }
+                    else if (q == p->firstRelasi)
+                    {
+                        p->firstRelasi = q->next;
+                        p->firstRelasi->prev = nullptr;
+                    }
+                    else if (q->next == nullptr)
+                    {
+                        q->prev->next = nullptr;
+                    }
+                    else
+                    {
+                        q->prev->next = q->next;
+                        q->next->prev = q->prev;
+                    }
+
+                    q->next = nullptr;
+                    q->prev = nullptr;
+                    q->komunitas = nullptr;
+                    delete q;
+                }
+                q = nextQ;
+            }
+            p = p->next;
+        }
+
+        if (o == k.first && o == k.last)
+        {
+            k.first = nullptr;
+            k.last = nullptr;
+        }
+        else if (o == k.first)
+        {
+            k.first = o->next;
+            k.first->prev = nullptr;
+        }
+        else if (o == k.last)
+        {
+            k.last = o->prev;
+            k.last->next = nullptr;
+        }
+        else
+        {
+            o->prev->next = o->next;
+            o->next->prev = o->prev;
+        }
+
+        o->next = nullptr;
+        o->prev = nullptr;
+        delete o;
+    }
+}

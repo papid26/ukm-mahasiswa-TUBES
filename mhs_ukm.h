@@ -83,11 +83,17 @@ void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o);
 adrMahasiswa searchMahasiswa(listMahasiswa l,string nim);
 adrKomunitas searchKomunitas(listKomunitas l,string nama);
 void displayList(listMahasiswa l);
+void deleteRelasi(adrMahasiswa &p, adrKomunitas o);
+void deleteMahasiswa(listMahasiswa &l, string nim);
+void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama);
 
 
 
 // FUNGSIONALITAS KHUSUS
 void komunitasAnggotaTerbanyak(listKomunitas l);
+int countKomunitas(adrMahasiswa p);
+bool isSudahBergabung(adrMahasiswa p, adrKomunitas o);
+bool cekBatasKomunitas(adrMahasiswa p, adrKomunitas o);
 
 typedef struct elmBST *adrBST;
 
