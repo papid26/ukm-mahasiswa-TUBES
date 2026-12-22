@@ -92,7 +92,7 @@ int main(){
         }
         else if (cekBatasKomunitas(p, adrKom))
         {
-            q = createElmRelasi(jabatan, poin);
+            q = createElmRelasi(jabatan[i], poin[i]);
             addRelasi(p, q, adrKom);
         }
     }

@@ -90,7 +90,7 @@ void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama);
 
 
 // FUNGSIONALITAS KHUSUS
-void komunitasAnggotaTerbanyak(listKomunitas l);
+void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l);
 int countKomunitas(adrMahasiswa p);
 bool isSudahBergabung(adrMahasiswa p, adrKomunitas o);
 bool cekBatasKomunitas(adrMahasiswa p, adrKomunitas o);
