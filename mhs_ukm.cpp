@@ -4,6 +4,10 @@ void createListMahasiswa(listMahasiswa &l){
     l.first = nullptr;
     l.last = nullptr;
 }
+void createListKomunitas(listKomunitas &l){
+    l.first = nullptr;
+    l.last = nullptr;
+}
 
 bool isEmptyMahasiswa(listMahasiswa l){
     return l.first == nullptr && l.last == nullptr;
@@ -26,6 +30,7 @@ adrMahasiswa createElmMahasiswa(string nama, string nim, string prodi, int angka
     p->info.angkatan = angkatan;
     p->next = nullptr;
     p->prev = nullptr;
+    p->firstRelasi = nullptr;
 
     return p;
 }
@@ -39,6 +44,7 @@ adrKomunitas createElmKomunitas(string nama,string kode, string kategori){
     p->next = nullptr;
     p->prev = nullptr;
 
+
     return p;
 }
 
@@ -50,6 +56,7 @@ adrRelasi createElmRelasi(string jabatan,int poin){
     p->info.poin_keaktifan = poin;
     p->next = nullptr;
     p->prev = nullptr;
+    p->komunitas = nullptr;
 
     return p;
 }
@@ -84,6 +91,7 @@ void addKomunitas(listKomunitas &l, adrKomunitas q){
 
 void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o){
     adrRelasi temp;
+    q->komunitas = o;
 
     if (isEmptyRelasi(p))
     {
@@ -95,7 +103,7 @@ void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o){
             temp = temp->next;
         }
         temp->next = q;
-        temp->komunitas = o;
+        
         q->prev = temp;
         
     }
@@ -154,7 +162,7 @@ void displayList(listMahasiswa l){
         q = p->firstRelasi;
         while (q != nullptr)
         {
-            cout << q->info.jabatan << " -> " << q->komunitas << endl;
+            cout << q->info.jabatan << " -> " << q->komunitas->info.nama << endl;
             q = q->next;
         }
         

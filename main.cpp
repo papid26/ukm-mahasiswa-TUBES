@@ -18,7 +18,7 @@ int main(){
 
     for (size_t i = 0; i < 2; i++)
     {
-        cout << "Masukkan nama mahasiswa: " ;
+        cout << "\nMasukkan nama mahasiswa: " ;
         cin >> nama; 
         cout << "Masukkan nim mahasiswa: " ;
         cin >> nim; 
@@ -35,7 +35,7 @@ int main(){
 
     for (size_t i = 0; i < 2; i++)
     {
-        cout << "Masukkan nama Komunitas: " ;
+        cout << "\nMasukkan nama Komunitas: " ;
         cin >> nama_komunitas; 
         cout << "Masukkan kode Komunitas: " ;
         cin >> kode; 
@@ -51,7 +51,7 @@ int main(){
     
     for (size_t i = 0; i < 4; i++)
     {
-        cout << "Masukkan nama Jabatan: ";
+        cout << "\nMasukkan nama Jabatan: ";
         cin >> jabatan;
         cout << "Masukkan poin keaktifan: ";
         cin >> poin;
