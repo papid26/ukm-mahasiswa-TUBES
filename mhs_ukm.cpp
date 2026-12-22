@@ -4,6 +4,12 @@ void createListMahasiswa(listMahasiswa &l){
     l.first = nullptr;
     l.last = nullptr;
 }
+
+
+void createListKomunitas(listKomunitas &l) {
+    l.first = nullptr;
+    l.last = nullptr;
+}
 void createListKomunitas(listKomunitas &l){
     l.first = nullptr;
     l.last = nullptr;
@@ -30,6 +36,7 @@ adrMahasiswa createElmMahasiswa(string nama, string nim, string prodi, int angka
     p->info.angkatan = angkatan;
     p->next = nullptr;
     p->prev = nullptr;
+
     p->firstRelasi = nullptr;
 
     return p;
@@ -56,6 +63,7 @@ adrRelasi createElmRelasi(string jabatan,int poin){
     p->info.poin_keaktifan = poin;
     p->next = nullptr;
     p->prev = nullptr;
+
     p->komunitas = nullptr;
 
     return p;
@@ -96,6 +104,7 @@ void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o){
     if (isEmptyRelasi(p))
     {
         p->firstRelasi = q;
+        q->komunitas = o;
     } else {
         temp = p->firstRelasi;
         while (temp != nullptr && temp->next != nullptr)
@@ -103,7 +112,7 @@ void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o){
             temp = temp->next;
         }
         temp->next = q;
-        
+        temp->komunitas = o;
         q->prev = temp;
         
     }
@@ -162,6 +171,7 @@ void displayList(listMahasiswa l){
         q = p->firstRelasi;
         while (q != nullptr)
         {
+            
             cout << q->info.jabatan << " -> " << q->komunitas->info.nama << endl;
             q = q->next;
         }
@@ -212,4 +222,56 @@ void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
         o = o->next;
     }
     
+}
+
+int hitungTotalPoin(adrMahasiswa p) {
+    int total = 0;
+    adrRelasi q = p->firstRelasi;
+
+    while (q != nullptr) {
+        total += q->info.poin_keaktifan;
+        q = q->next;
+    }
+
+    return total;
+}
+
+adrBST createElmBST(adrMahasiswa p, int total) {
+    adrBST baru = new elmBST;
+
+    baru->mahasiswa = p;
+    baru->totalPoin = total;
+    baru->left = nullptr;
+    baru->right = nullptr;
+
+    return baru;
+}
+
+void insertBST(adrBST &root, adrBST p) {
+    if (root == nullptr) {
+        root = p;
+    } else if (p->totalPoin < root->totalPoin) {
+        insertBST(root->left, p);
+    } else {
+        insertBST(root->right, p);
+    }
+}
+
+void tampilkan5Mahasiswa(adrBST root, int &jumlah) {
+    if (root != nullptr && jumlah < 5) {
+        tampilkan5Mahasiswa(root->right, jumlah);
+
+        if (jumlah < 5) {
+            jumlah++;
+
+            cout << jumlah << ". "
+                 << root->mahasiswa->info.nama
+                 << " | NIM: "
+                 << root->mahasiswa->info.nim
+                 << " | Total Poin: "
+                 << root->totalPoin << endl;
+        }
+
+        tampilkan5Mahasiswa(root->left, jumlah);
+    }
 }

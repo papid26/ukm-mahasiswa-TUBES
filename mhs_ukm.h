@@ -86,9 +86,22 @@ void displayList(listMahasiswa l);
 
 
 
-
 // FUNGSIONALITAS KHUSUS
 void komunitasAnggotaTerbanyak(listKomunitas l);
+
+typedef struct elmBST *adrBST;
+
+struct elmBST {
+    adrMahasiswa mahasiswa;
+    int totalPoin;
+    adrBST left;
+    adrBST right;
+};
+
+int hitungTotalPoin(adrMahasiswa p);
+adrBST createElmBST(adrMahasiswa p, int total);
+void insertBST(adrBST &root, adrBST p);
+void tampilkan5Mahasiswa(adrBST root, int &jumlah);
 
 
 

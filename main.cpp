@@ -16,7 +16,7 @@ int main(){
 
     cout << "[INPUT MAHASISWA]" << endl;
 
-    for (size_t i = 0; i < 2; i++)
+    for (size_t i = 0; i < 5; i++)
     {
         cout << "\nMasukkan nama mahasiswa: " ;
         cin >> nama; 
@@ -45,19 +45,18 @@ int main(){
         addKomunitas(k,adrKom);
     }
     
+   cout << "[INPUT RELASI]" << endl;
 
-
-    cout << "[INPUT Jabatan]" << endl;
-    
     for (size_t i = 0; i < 4; i++)
     {
-        cout << "\nMasukkan nama Jabatan: ";
+        cout << "\nRelasi ke-" << i + 1 << endl;
+        cout << "\nMasukkan nama jabatan: ";
         cin >> jabatan;
         cout << "Masukkan poin keaktifan: ";
         cin >> poin;
         cout << "Masukkan nim mahasiswa yang ingin diinputkan: ";
         cin >> nim;
-        cout << "Masukkan nama komunitas yang iinginkan: ";
+        cout << "Masukkan nama komunitas yang diinginkan: ";
         cin >> nama_komunitas;
 
         q = createElmRelasi(jabatan, poin);
@@ -69,16 +68,30 @@ int main(){
             cout << "Mahasiswa dengan nim " << nim << " tidak ditemukan" << endl;
             continue;
         }
+
         if (adrKom == nullptr)
         {
             cout << "Komunitas dengan nama " << nama_komunitas << " tidak ditemukan" << endl;
             continue;
         }
-        
-        addRelasi(p,q,adrKom);
-    }
 
+        addRelasi(p, q, adrKom);
+    }
+    
     displayList(l);
 
+    adrBST root = nullptr;
+    adrMahasiswa temp = l.first;
+
+    while (temp != nullptr) {
+        int total = hitungTotalPoin(temp);
+        adrBST baru = createElmBST(temp, total);
+        insertBST(root, baru);
+        temp = temp->next;
+    }
+
+    cout << "\n[5 MAHASISWA PALING AKTIF]" << endl;
+    int jumlah = 0;
+    tampilkan5Mahasiswa(root, jumlah);
     
 }
