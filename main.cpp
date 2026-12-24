@@ -22,6 +22,8 @@ int main(){
     adrMahasiswa p;
     adrKomunitas adrKom;
     adrRelasi q;
+    int pilihan;
+
     // string nim,nama,prodi;
     // string kode, nama_komunitas, kategori;
     // string jabatan;
@@ -116,5 +118,43 @@ int main(){
     cout << "\n[KOMUNITAS DENGAN ANGGOTA TERBANYAK]" << endl;
 
     komunitasAnggotaTerbanyak(k,l);
+
     
+    bool hapus = true;
+
+    while (hapus)
+    {
+        cout << "\n[------------ MENU -----------]" << endl;
+        cout << "\n[1.--- DELETE MAHASISWA ------]" << endl;
+        cout << "\n[2.--- DELETE KOMUNITAS ------]" << endl;
+        cout << "\n[3.----- DELETE RELASI -------]" << endl;
+        cout << "\n[0.--------- KELUAR ----------]" << endl;
+
+        cin >> pilihan ;
+
+        string nim_M,nama_K;
+
+        if (pilihan == 1)
+        {
+            cout << "Inputkan NIM Mahasiswa: ";
+            cin >> nim_M;
+            deleteMahasiswa(l,nim_M);
+
+        } else if (pilihan == 2)
+        {
+            cout << "Inputkan nama Komunitas: ";
+            cin >> nama_K;
+            deleteKomunitas(k,l,nama_K);
+
+        } else if (pilihan == 3)
+        {
+            cout << "Inputkan";
+        } else if (pilihan == 0)
+        {
+            hapus == false;
+        }
+        
+    }
+    
+
 }
