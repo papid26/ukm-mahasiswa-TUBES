@@ -90,6 +90,10 @@ void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama);
 void countChildFromParent(listMahasiswa l, string nim);
 void countParentFromChild(listMahasiswa l, string nama_k);
 
+void getMinValueBST(adrBST root);
+void getMaxValueBST(adrBST root);
+int countNodeBST(adrBST root);
+int heightTreeBST(adrBST root);
 
 
 // FUNGSIONALITAS KHUSUS
@@ -115,10 +119,3 @@ void tampilkan5Mahasiswa(adrBST root, int &jumlah);
 
 
 #endif
-
-// adrKomunitas searchKomunitas(adrMahasiswa p,string kode);
-// void addKomunitasToAllMahasiswa(listMahasiswa l,string nama, string kode);
-// void removeKomunitasFromAllMahasiswa(listMahasiswa l,string kode);
-// int countKomunitas(adrMahasiswa p);
-// adrMahasiswa getTopMahasiswa(listMahasiswa l);
-

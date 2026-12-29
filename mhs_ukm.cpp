@@ -524,3 +524,44 @@ void countParentFromChild(listMahasiswa l, string nama_k){
     
     cout << "komunitas " << nama_k << " memiliki " << count << " parent"<< endl;
 }
+
+void getMinValueBST(adrBST root){
+    adrBST p = root;
+
+    while (p!= nullptr && p->left != nullptr)
+    {
+        p = p->left;
+    }
+}
+
+void getMaxValueBST(adrBST root){
+    adrBST p = root;
+
+    while (p!= nullptr && p->right != nullptr)
+    {
+        p = p->right;
+    }
+}
+
+int countNodeBST(adrBST root) {
+    if (root == nullptr) {
+        return 0;
+    }
+    return 1 + countNodeBST(root->left) + countNodeBST(root->right);
+}
+
+
+int heightTreeBST(adrBST root) {
+    if (root == nullptr) {
+        return -1;
+    }
+
+    int leftHeight = heightTreeBST(root->left);
+    int rightHeight = heightTreeBST(root->right);
+
+    if (leftHeight > rightHeight) {
+        return 1 + leftHeight;
+    } else {
+        return 1 + rightHeight;
+    }
+}
