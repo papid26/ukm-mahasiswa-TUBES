@@ -498,3 +498,29 @@ void countChildFromParent(listMahasiswa l, string nim){
     cout << "mahasiswa nim: "<< nim << " memiliki " << count << " komunitas"  << endl;
 
 }
+
+void countParentFromChild(listMahasiswa l, string nama_k){
+    adrMahasiswa adrMhs;
+    adrRelasi adrRel;
+    int count = 0;
+
+    adrMhs = l.first;
+
+    while (adrMhs != nullptr)
+    {
+        adrRel = adrMhs->firstRelasi;
+        while (adrRel != nullptr)
+        {
+            if (adrRel->komunitas->info.nama == nama_k)
+            {
+                count = count +1;
+            }
+            adrRel = adrRel->next;
+            
+        }
+            
+        adrMhs = adrMhs->next;
+    }
+    
+    cout << "komunitas " << nama_k << " memiliki " << count << " parent"<< endl;
+}
