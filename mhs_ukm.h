@@ -87,6 +87,9 @@ void deleteRelasi(adrMahasiswa &p, adrKomunitas o);
 void deleteMahasiswa(listMahasiswa &l, string nim);
 void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama);
 
+void countChildFromParent(listMahasiswa l, listKomunitas k);
+void countParentFromChild(listMahasiswa l, listKomunitas k);
+
 
 
 // FUNGSIONALITAS KHUSUS

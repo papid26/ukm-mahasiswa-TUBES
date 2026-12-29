@@ -479,3 +479,22 @@ void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama){
         delete o;
     }
 }
+
+void countChildFromParent(listMahasiswa l, string nim){
+    adrMahasiswa p;
+    adrRelasi q;
+    int count = 0;
+
+    p = searchMahasiswa(l, nim);
+
+    q = p->firstRelasi;
+
+    while (q!= nullptr)
+    {
+        count = count+1;
+        q = q->next;
+    }
+    
+    cout << "mahasiswa nim: "<< nim << " memiliki " << count << " komunitas"  << endl;
+
+}

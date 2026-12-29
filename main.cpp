@@ -1,21 +1,20 @@
 #include "mhs_ukm.h"
 
-string nama[5] = {"rafidh","neza","andrian", "alin", "davin"};
-string nim[5] = {"30012", "30011","30013", "30014", "30015"};
-string prodi[5] = {"infor", "bisdig","infor", "statistik", "infor"};
-int angkatan[5] = {25,26,25,25,26};
-
-string nama_komunitas[3] = {"futsal", "osis","basket"};
-string kode[3] = {"20012", "20011","20014"};
-string kategori[3] = {"olahraga", "kesiswaan","olahraga"};
-
-string jabatan[7] = {"ketua", "staff","staff","wakil ketua","sekretaris", "bendahara","ketua"};
-int poin[7] = {23,44,33,32,11,23,56};
-string nim_relasi[7] = {"30012", "30012","30011","30013","30014","30015","30014"};
-string komunitas_relasi[7] = {"futsal", "osis", "osis","futsal","basket", "osis", "osis"};
-
-
 int main(){
+    string nama[5] = {"rafidh","neza","andrian", "alin", "davin"};
+    string nim[5] = {"30012", "30011","30013", "30014", "30015"};
+    string prodi[5] = {"infor", "bisdig","infor", "statistik", "infor"};
+    int angkatan[5] = {25,26,25,25,26};
+
+    string nama_komunitas[3] = {"futsal", "osis","basket"};
+    string kode[3] = {"20012", "20011","20014"};
+    string kategori[3] = {"olahraga", "kesiswaan","olahraga"};
+
+    string jabatan[7] = {"ketua", "staff","staff","wakil ketua","sekretaris", "bendahara","ketua"};
+    int poin[7] = {23,44,33,32,11,23,56};
+    string nim_relasi[7] = {"30012", "30012","30011","30013","30014","30015","30014"};
+    string komunitas_relasi[7] = {"futsal", "osis", "osis","futsal","basket", "osis", "osis"};
+
     // int angkatan,poin;
     listMahasiswa l;
     listKomunitas k;
@@ -124,11 +123,11 @@ int main(){
 
     while (hapus)
     {
-        cout << "\n[------------ MENU -----------]" << endl;
-        cout << "\n[1.--- DELETE MAHASISWA ------]" << endl;
-        cout << "\n[2.--- DELETE KOMUNITAS ------]" << endl;
-        cout << "\n[3.----- DELETE RELASI -------]" << endl;
-        cout << "\n[0.--------- KELUAR ----------]" << endl;
+        cout << "[------------ MENU -----------]" << endl;
+        cout << "[1.--- DELETE MAHASISWA ------]" << endl;
+        cout << "[2.--- DELETE KOMUNITAS ------]" << endl;
+        cout << "[3.----- DELETE RELASI -------]" << endl;
+        cout << "[0.--------- KELUAR ----------]\n" << endl;
 
         cin >> pilihan ;
 
@@ -151,10 +150,12 @@ int main(){
             cout << "Inputkan";
         } else if (pilihan == 0)
         {
-            hapus == false;
+            hapus = false;
         }
         
     }
+
+    displayList(l);
     
 
 }
