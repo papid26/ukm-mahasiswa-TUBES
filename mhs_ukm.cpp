@@ -565,3 +565,26 @@ int heightTreeBST(adrBST root) {
         return 1 + rightHeight;
     }
 }
+
+void inOrderBST(adrBST root) {
+    if (root == nullptr) return;
+    inOrderBST(root->left);
+    cout << root->totalPoin << " ";
+    inOrderBST(root->right);
+}
+
+
+void preOrderBST(adrBST root) {
+    if (root == nullptr) return;
+    cout << root->totalPoin << " ";
+    preOrderBST(root->left);
+    preOrderBST(root->right);
+}
+
+
+void postOrderBST(adrBST root) {
+    if (root == nullptr) return;
+    postOrderBST(root->left);
+    postOrderBST(root->right);
+    cout << root->totalPoin << " ";
+}

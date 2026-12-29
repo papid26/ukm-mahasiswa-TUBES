@@ -103,6 +103,10 @@ void getMaxValueBST(adrBST root);
 int countNodeBST(adrBST root);
 int heightTreeBST(adrBST root);
 
+void inOrderBST(adrBST root);
+void preOrderBST(adrBST root);
+void postOrderBST(adrBST root);
+
 
 // FUNGSIONALITAS KHUSUS
 void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l);
