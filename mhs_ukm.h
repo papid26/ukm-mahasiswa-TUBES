@@ -7,6 +7,7 @@ using namespace std;
 typedef struct elmMahasiswa *adrMahasiswa;
 typedef struct elmKomunitas *adrKomunitas;
 typedef struct elmRelasi *adrRelasi;
+typedef struct elmBST *adrBST;
 
 struct Mahasiswa
 {
@@ -65,6 +66,13 @@ struct listKomunitas
     adrKomunitas last;
 };
 
+struct elmBST {
+    adrMahasiswa mahasiswa;
+    int totalPoin;
+    adrBST left;
+    adrBST right;
+};
+
 // FUNGSIONALITAS UMUM
 void createListMahasiswa(listMahasiswa &l);
 void createListKomunitas(listKomunitas &l);
@@ -101,15 +109,6 @@ void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l);
 int countKomunitas(adrMahasiswa p);
 bool isSudahBergabung(adrMahasiswa p, adrKomunitas o);
 bool cekBatasKomunitas(adrMahasiswa p, adrKomunitas o);
-
-typedef struct elmBST *adrBST;
-
-struct elmBST {
-    adrMahasiswa mahasiswa;
-    int totalPoin;
-    adrBST left;
-    adrBST right;
-};
 
 int hitungTotalPoin(adrMahasiswa p);
 adrBST createElmBST(adrMahasiswa p, int total);
