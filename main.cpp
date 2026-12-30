@@ -1,161 +1,470 @@
 #include "mhs_ukm.h"
 
-int main(){
-    string nama[5] = {"rafidh","neza","andrian", "alin", "davin"};
-    string nim[5] = {"30012", "30011","30013", "30014", "30015"};
-    string prodi[5] = {"infor", "bisdig","infor", "statistik", "infor"};
-    int angkatan[5] = {25,26,25,25,26};
+// I.S. Terdefinisi listMahasiswa l, listKomunitas k, dan akar BST root kosong.
+// F.S. Data awal mahasiswa, komunitas, relasi, dan BST terisi untuk simulasi awal.
+void initSampleData(listMahasiswa &l, listKomunitas &k, adrBST &root)
+{
+    string nama[5] = {"rafidh", "neza", "andrian", "alin", "davin"};
+    string nim[5] = {"30012", "30011", "30013", "30014", "30015"};
+    string prodi[5] = {"infor", "bisdig", "infor", "statistik", "infor"};
+    int angkatan[5] = {25, 26, 25, 25, 26};
 
-    string nama_komunitas[3] = {"futsal", "osis","basket"};
-    string kode[3] = {"20012", "20011","20014"};
-    string kategori[3] = {"olahraga", "kesiswaan","olahraga"};
+    string namaKom[3] = {"futsal", "osis", "basket"};
+    string kode[3] = {"20012", "20011", "20014"};
+    string kategori[3] = {"olahraga", "kesiswaan", "olahraga"};
 
-    string jabatan[7] = {"ketua", "staff","staff","wakil ketua","sekretaris", "bendahara","ketua"};
-    int poin[7] = {23,44,33,32,11,23,56};
-    string nim_relasi[7] = {"30012", "30012","30011","30013","30014","30015","30014"};
-    string komunitas_relasi[7] = {"futsal", "osis", "osis","futsal","basket", "osis", "osis"};
+    string jabatan[7] = {"ketua", "staff", "staff", "wakil ketua", "sekretaris", "bendahara", "ketua"};
+    int poin[7] = {23, 44, 33, 32, 11, 23, 56};
+    string nimRelasi[7] = {"30012", "30012", "30011", "30013", "30014", "30015", "30014"};
+    string komRelasi[7] = {"futsal", "osis", "osis", "futsal", "basket", "osis", "osis"};
 
-    // int angkatan,poin;
+    for (int i = 0; i < 5; i++)
+    {
+        addMahasiswa(l, createElmMahasiswa(nama[i], nim[i], prodi[i], angkatan[i]));
+    }
+
+    for (int i = 0; i < 3; i++)
+    {
+        addKomunitas(k, createElmKomunitas(namaKom[i], kode[i], kategori[i]));
+    }
+
+    for (int i = 0; i < 7; i++)
+    {
+        adrMahasiswa p = searchMahasiswa(l, nimRelasi[i]);
+        adrKomunitas o = searchKomunitas(k, komRelasi[i]);
+        if (p == nullptr)
+        {
+            cout << "Mahasiswa dengan NIM " << nimRelasi[i] << " tidak ditemukan." << endl;
+        }
+        else if (o == nullptr)
+        {
+            cout << "Komunitas dengan nama " << komRelasi[i] << " tidak ditemukan." << endl;
+        }
+        else if (cekBatasKomunitas(p, o))
+        {
+            addRelasi(p, createElmRelasi(jabatan[i], poin[i]), o);
+        }
+    }
+
+    rebuildBST(root, l);
+}
+
+// I.S. Sembarang.
+// F.S. Menampilkan daftar pilihan menu utama ke layar.
+void tampilkanMenu()
+{
+    cout << "\n==================== MENU KEANGGOTAAN UKM ====================" << endl;
+    cout << " 1. Tambah Mahasiswa (Parent)" << endl;
+    cout << " 2. Tambah Komunitas (Child)" << endl;
+    cout << " 3. Tambah Relasi (Mahasiswa Gabung Komunitas)" << endl;
+    cout << " 4. Tambah Poin Keaktifan & Update BST" << endl;
+    cout << " 5. Hapus Mahasiswa" << endl;
+    cout << " 6. Hapus Komunitas" << endl;
+    cout << " 7. Hapus Relasi Tertentu" << endl;
+    cout << " 8. Tampilkan Mahasiswa -> Komunitas (Parent -> Child)" << endl;
+    cout << " 9. Tampilkan Komunitas -> Mahasiswa (Child -> Parent)" << endl;
+    cout << "10. Cari Mahasiswa / Komunitas / Cek Relasi" << endl;
+    cout << "11. Hitung Jumlah Komunitas (Parent) & Anggota (Child)" << endl;
+    cout << "12. Operasi & Traversal BST" << endl;
+    cout << "13. Tampilkan 5 Mahasiswa Paling Aktif" << endl;
+    cout << "14. Komunitas Anggota Terbanyak per Kategori" << endl;
+    cout << "15. [Opsional] Rekomendasi Komunitas Seprodi" << endl;
+    cout << "16. [Opsional] Penentuan Ketua Komunitas" << endl;
+    cout << "17. [Opsional] Rekap Keaktifan per Angkatan" << endl;
+    cout << " 0. Keluar" << endl;
+    cout << "Pilihan: ";
+}
+
+// I.S. Terdefinisi akar BST root.
+// F.S. Menjalankan submenu operasi BST (traversal, min/max, tinggi, jumlah node, cari, hapus).
+void menuBST(adrBST &root)
+{
+    int sub = -1;
+    while (sub != 0)
+    {
+        cout << "\n--- SUBMENU BST ---" << endl;
+        cout << "1. Traversal In-Order" << endl;
+        cout << "2. Traversal Pre-Order" << endl;
+        cout << "3. Traversal Post-Order" << endl;
+        cout << "4. Nilai Minimum & Maksimum" << endl;
+        cout << "5. Tinggi Pohon & Jumlah Node" << endl;
+        cout << "6. Cari Node Berdasarkan Key (Total Poin)" << endl;
+        cout << "7. Hapus Node Berdasarkan Key (Total Poin)" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilihan BST: ";
+        cin >> sub;
+
+        if (sub == 1)
+        {
+            cout << "In-Order  : ";
+            inOrderBST(root);
+            cout << endl;
+        }
+        else if (sub == 2)
+        {
+            cout << "Pre-Order : ";
+            preOrderBST(root);
+            cout << endl;
+        }
+        else if (sub == 3)
+        {
+            cout << "Post-Order: ";
+            postOrderBST(root);
+            cout << endl;
+        }
+        else if (sub == 4)
+        {
+            getMinValueBST(root);
+            getMaxValueBST(root);
+        }
+        else if (sub == 5)
+        {
+            cout << "Jumlah Node BST : " << countNodeBST(root) << endl;
+            cout << "Tinggi Pohon BST: " << heightTreeBST(root) << endl;
+        }
+        else if (sub == 6)
+        {
+            int key;
+            cout << "Masukkan total poin (key) yang dicari: ";
+            cin >> key;
+            adrBST hasil = searchBST(root, key);
+            if (hasil == nullptr)
+            {
+                cout << "Node dengan total poin " << key << " tidak ditemukan." << endl;
+            }
+            else
+            {
+                cout << "Ditemukan: " << hasil->mahasiswa->info.nama
+                     << " (NIM: " << hasil->mahasiswa->info.nim
+                     << ", Total Poin: " << hasil->totalPoin << ")" << endl;
+            }
+        }
+        else if (sub == 7)
+        {
+            int key;
+            cout << "Masukkan total poin (key) yang akan dihapus dari BST: ";
+            cin >> key;
+            if (searchBST(root, key) == nullptr)
+            {
+                cout << "Node dengan total poin " << key << " tidak ditemukan." << endl;
+            }
+            else
+            {
+                deleteNodeBST(root, key);
+                cout << "Node dengan total poin " << key << " berhasil dihapus dari BST." << endl;
+            }
+        }
+    }
+}
+
+int main()
+{
     listMahasiswa l;
     listKomunitas k;
-    adrMahasiswa p;
-    adrKomunitas adrKom;
-    adrRelasi q;
-    int pilihan;
-
-    // string nim,nama,prodi;
-    // string kode, nama_komunitas, kategori;
-    // string jabatan;
+    adrBST root = nullptr;
 
     createListMahasiswa(l);
     createListKomunitas(k);
+    initSampleData(l, k, root);
 
-    cout << "[INPUT MAHASISWA]" << endl;
-
-    for (size_t i = 0; i < 5; i++)
+    int pilihan = -1;
+    while (pilihan != 0)
     {
-        // cout << "\nMasukkan nama mahasiswa: " ;
-        // cin >> nama; 
-        // cout << "Masukkan nim mahasiswa: " ;
-        // cin >> nim; 
-        // cout << "Masukkan prodi mahasiswa: " ;
-        // cin >> prodi; 
-        // cout << "Masukkan angkatan mahasiswa: " ;
-        // cin >> angkatan; 
-        // p = createElmMahasiswa(nama,nim, prodi, angkatan);
-        p = createElmMahasiswa(nama[i],nim[i], prodi[i], angkatan[i]);
-        addMahasiswa(l,p);
-    }
-
-
-    cout << "[INPUT KOMUNITAS]" << endl;
-
-    for (size_t i = 0; i < 3; i++)
-    {
-        // cout << "\nMasukkan nama Komunitas: " ;
-        // cin >> nama_komunitas; 
-        // cout << "Masukkan kode Komunitas: " ;
-        // cin >> kode; 
-        // cout << "Masukkan kategori Komunitas: " ;
-        // cin >> kategori; 
-        // adrKom = createElmKomunitas(nama_komunitas,kode, kategori);
-        adrKom = createElmKomunitas(nama_komunitas[i],kode[i], kategori[i]);
-        addKomunitas(k,adrKom);
-    }
-    
-   cout << "[INPUT RELASI]" << endl;
-
-    for (size_t i = 0; i < 7; i++)
-    {
-        // cout << "\nRelasi ke-" << i + 1 << endl;
-        // cout << "\nMasukkan nama jabatan: ";
-        // cin >> jabatan;
-        // cout << "Masukkan poin keaktifan: ";
-        // cin >> poin;
-        // cout << "Masukkan nim mahasiswa yang ingin diinputkan: ";
-        // cin >> nim;
-        // cout << "Masukkan nama komunitas yang diinginkan: ";
-        // cin >> nama_komunitas;
-
-        q = createElmRelasi(jabatan[i], poin[i]);
-        // p = searchMahasiswa(l, nim);
-        p = searchMahasiswa(l, nim_relasi[i]);
-        // adrKom = searchKomunitas(k, nama_komunitas);
-        adrKom = searchKomunitas(k, komunitas_relasi[i]);
-
-        if (p == nullptr)
-        {
-            cout << "Mahasiswa dengan nim " << nim << " tidak ditemukan" << endl;
-        }
-        else if (adrKom == nullptr)
-        {
-            cout << "Komunitas dengan nama " << nama_komunitas << " tidak ditemukan" << endl;
-        }
-        else if (cekBatasKomunitas(p, adrKom))
-        {
-            q = createElmRelasi(jabatan[i], poin[i]);
-            addRelasi(p, q, adrKom);
-        }
-    }
-    
-    displayList(l);
-
-    adrBST root = nullptr;
-    adrMahasiswa temp = l.first;
-
-    while (temp != nullptr) {
-        int total = hitungTotalPoin(temp);
-        adrBST baru = createElmBST(temp, total);
-        insertBST(root, baru);
-        temp = temp->next;
-    }
-
-    cout << "\n[5 MAHASISWA PALING AKTIF]" << endl;
-    int jumlah = 0;
-    tampilkan5Mahasiswa(root, jumlah);
-
-    cout << "\n[KOMUNITAS DENGAN ANGGOTA TERBANYAK]" << endl;
-
-    komunitasAnggotaTerbanyak(k,l);
-
-    
-    bool hapus = true;
-
-    while (hapus)
-    {
-        cout << "[------------ MENU -----------]" << endl;
-        cout << "[1.--- DELETE MAHASISWA ------]" << endl;
-        cout << "[2.--- DELETE KOMUNITAS ------]" << endl;
-        cout << "[3.----- DELETE RELASI -------]" << endl;
-        cout << "[0.--------- KELUAR ----------]\n" << endl;
-
-        cin >> pilihan ;
-
-        string nim_M,nama_K;
+        tampilkanMenu();
+        cin >> pilihan;
 
         if (pilihan == 1)
         {
-            cout << "Inputkan NIM Mahasiswa: ";
-            cin >> nim_M;
-            deleteMahasiswa(l,nim_M);
+            string nama, nim, prodi;
+            int angkatan;
+            cout << "Masukkan nama mahasiswa : ";
+            getline(cin >> ws, nama);
+            cout << "Masukkan NIM mahasiswa  : ";
+            getline(cin >> ws, nim);
+            cout << "Masukkan prodi mahasiswa: ";
+            getline(cin >> ws, prodi);
+            cout << "Masukkan angkatan       : ";
+            cin >> angkatan;
 
-        } else if (pilihan == 2)
-        {
-            cout << "Inputkan nama Komunitas: ";
-            cin >> nama_K;
-            deleteKomunitas(k,l,nama_K);
-
-        } else if (pilihan == 3)
-        {
-            cout << "Inputkan";
-        } else if (pilihan == 0)
-        {
-            hapus = false;
+            if (searchMahasiswa(l, nim) != nullptr)
+            {
+                cout << "Gagal: NIM " << nim << " sudah terdaftar." << endl;
+            }
+            else
+            {
+                adrMahasiswa mhs = createElmMahasiswa(nama, nim, prodi, angkatan);
+                addMahasiswa(l, mhs);
+                insertBST(root, createElmBST(mhs, 0));
+                cout << "Mahasiswa berhasil ditambahkan." << endl;
+            }
         }
-        
+        else if (pilihan == 2)
+        {
+            string namaKom, kode, kategori;
+            cout << "Masukkan nama komunitas    : ";
+            getline(cin >> ws, namaKom);
+            cout << "Masukkan kode komunitas    : ";
+            getline(cin >> ws, kode);
+            cout << "Masukkan kategori komunitas: ";
+            getline(cin >> ws, kategori);
+
+            if (searchKomunitas(k, namaKom) != nullptr)
+            {
+                cout << "Gagal: Komunitas " << namaKom << " sudah terdaftar." << endl;
+            }
+            else
+            {
+                addKomunitas(k, createElmKomunitas(namaKom, kode, kategori));
+                cout << "Komunitas berhasil ditambahkan." << endl;
+            }
+        }
+        else if (pilihan == 3)
+        {
+            string nim, namaKom, jabatan;
+            int poin;
+            cout << "Masukkan NIM mahasiswa  : ";
+            getline(cin >> ws, nim);
+            cout << "Masukkan nama komunitas : ";
+            getline(cin >> ws, namaKom);
+
+            adrMahasiswa p = searchMahasiswa(l, nim);
+            adrKomunitas o = searchKomunitas(k, namaKom);
+            if (p == nullptr)
+            {
+                cout << "Mahasiswa dengan NIM " << nim << " tidak ditemukan." << endl;
+            }
+            else if (o == nullptr)
+            {
+                cout << "Komunitas " << namaKom << " tidak ditemukan." << endl;
+            }
+            else if (cekBatasKomunitas(p, o))
+            {
+                cout << "Masukkan jabatan        : ";
+                getline(cin >> ws, jabatan);
+                cout << "Masukkan poin keaktifan : ";
+                cin >> poin;
+
+                int oldTotal = hitungTotalPoin(p);
+                addRelasi(p, createElmRelasi(jabatan, poin), o);
+                int newTotal = hitungTotalPoin(p);
+                deleteMahasiswaBST(root, p, oldTotal);
+                insertBST(root, createElmBST(p, newTotal));
+                cout << "Relasi berhasil ditambahkan dan BST diperbarui." << endl;
+            }
+        }
+        else if (pilihan == 4)
+        {
+            string nim, namaKom;
+            int tambahan;
+            cout << "Masukkan NIM mahasiswa  : ";
+            getline(cin >> ws, nim);
+            cout << "Masukkan nama komunitas : ";
+            getline(cin >> ws, namaKom);
+            cout << "Masukkan tambahan poin  : ";
+            cin >> tambahan;
+
+            tambahPoinKeaktifan(l, k, root, nim, namaKom, tambahan);
+        }
+        else if (pilihan == 5)
+        {
+            string nim;
+            cout << "Masukkan NIM mahasiswa yang akan dihapus: ";
+            getline(cin >> ws, nim);
+
+            adrMahasiswa p = searchMahasiswa(l, nim);
+            if (p == nullptr)
+            {
+                cout << "Mahasiswa dengan NIM " << nim << " tidak ditemukan." << endl;
+            }
+            else
+            {
+                int oldTotal = hitungTotalPoin(p);
+                deleteMahasiswaBST(root, p, oldTotal);
+                deleteMahasiswa(l, nim);
+                cout << "Mahasiswa berhasil dihapus beserta relasi dan node BST-nya." << endl;
+            }
+        }
+        else if (pilihan == 6)
+        {
+            string namaKom;
+            cout << "Masukkan nama komunitas yang akan dihapus: ";
+            getline(cin >> ws, namaKom);
+
+            if (searchKomunitas(k, namaKom) == nullptr)
+            {
+                cout << "Komunitas " << namaKom << " tidak ditemukan." << endl;
+            }
+            else
+            {
+                deleteKomunitas(k, l, namaKom);
+                rebuildBST(root, l);
+                cout << "Komunitas dan relasinya berhasil dihapus, BST diperbarui." << endl;
+            }
+        }
+        else if (pilihan == 7)
+        {
+            string nim, namaKom;
+            cout << "Masukkan NIM mahasiswa  : ";
+            getline(cin >> ws, nim);
+            cout << "Masukkan nama komunitas : ";
+            getline(cin >> ws, namaKom);
+
+            adrMahasiswa p = searchMahasiswa(l, nim);
+            adrKomunitas o = searchKomunitas(k, namaKom);
+            if (p == nullptr)
+            {
+                cout << "Mahasiswa dengan NIM " << nim << " tidak ditemukan." << endl;
+            }
+            else if (o == nullptr)
+            {
+                cout << "Komunitas " << namaKom << " tidak ditemukan." << endl;
+            }
+            else if (!isSudahBergabung(p, o))
+            {
+                cout << "Mahasiswa tersebut tidak tergabung di komunitas " << namaKom << "." << endl;
+            }
+            else
+            {
+                int oldTotal = hitungTotalPoin(p);
+                deleteRelasi(p, o);
+                int newTotal = hitungTotalPoin(p);
+                deleteMahasiswaBST(root, p, oldTotal);
+                insertBST(root, createElmBST(p, newTotal));
+                cout << "Relasi berhasil dihapus dan BST diperbarui." << endl;
+            }
+        }
+        else if (pilihan == 8)
+        {
+            cout << "\n[DAFTAR MAHASISWA & KOMUNITAS]" << endl;
+            displayList(l);
+        }
+        else if (pilihan == 9)
+        {
+            cout << "\n[DAFTAR KOMUNITAS & ANGGOTA]" << endl;
+            displayKomunitasWithMahasiswa(k, l);
+        }
+        else if (pilihan == 10)
+        {
+            int sub;
+            cout << "1. Cari Mahasiswa\n2. Cari Komunitas\n3. Cek Relasi Mahasiswa & Komunitas\nPilih: ";
+            cin >> sub;
+            if (sub == 1)
+            {
+                string nim;
+                cout << "Masukkan NIM: ";
+                getline(cin >> ws, nim);
+                adrMahasiswa p = searchMahasiswa(l, nim);
+                if (p == nullptr)
+                {
+                    cout << "Mahasiswa tidak ditemukan." << endl;
+                }
+                else
+                {
+                    cout << "Ditemukan: " << p->info.nama << " | Prodi: " << p->info.prodi
+                         << " | Angkatan: " << p->info.angkatan
+                         << " | Total Poin: " << hitungTotalPoin(p) << endl;
+                }
+            }
+            else if (sub == 2)
+            {
+                string namaKom;
+                cout << "Masukkan nama komunitas: ";
+                getline(cin >> ws, namaKom);
+                adrKomunitas o = searchKomunitas(k, namaKom);
+                if (o == nullptr)
+                {
+                    cout << "Komunitas tidak ditemukan." << endl;
+                }
+                else
+                {
+                    cout << "Ditemukan: " << o->info.nama << " | Kode: " << o->info.kode
+                         << " | Kategori: " << o->info.kategori << endl;
+                }
+            }
+            else if (sub == 3)
+            {
+                string nim, namaKom;
+                cout << "Masukkan NIM mahasiswa  : ";
+                getline(cin >> ws, nim);
+                cout << "Masukkan nama komunitas : ";
+                getline(cin >> ws, namaKom);
+                adrMahasiswa p = searchMahasiswa(l, nim);
+                adrKomunitas o = searchKomunitas(k, namaKom);
+                if (p == nullptr || o == nullptr)
+                {
+                    cout << "Mahasiswa atau komunitas tidak ditemukan." << endl;
+                }
+                else if (isSudahBergabung(p, o))
+                {
+                    cout << p->info.nama << " SUDAH berelasi dengan " << o->info.nama << "." << endl;
+                }
+                else
+                {
+                    cout << p->info.nama << " BELUM berelasi dengan " << o->info.nama << "." << endl;
+                }
+            }
+        }
+        else if (pilihan == 11)
+        {
+            string nim, namaKom;
+            cout << "Masukkan NIM mahasiswa  : ";
+            getline(cin >> ws, nim);
+            countChildFromParent(l, nim);
+
+            cout << "Masukkan nama komunitas : ";
+            getline(cin >> ws, namaKom);
+            countParentFromChild(k, l, namaKom);
+        }
+        else if (pilihan == 12)
+        {
+            menuBST(root);
+        }
+        else if (pilihan == 13)
+        {
+            cout << "\n[5 MAHASISWA PALING AKTIF]" << endl;
+            if (root == nullptr)
+            {
+                cout << "Data BST masih kosong." << endl;
+            }
+            else
+            {
+                int jumlah = 0;
+                tampilkan5Mahasiswa(root, jumlah);
+            }
+        }
+        else if (pilihan == 14)
+        {
+            cout << "\n[KOMUNITAS ANGGOTA TERBANYAK PER KATEGORI]" << endl;
+            komunitasAnggotaTerbanyak(k, l);
+        }
+        else if (pilihan == 15)
+        {
+            string nim;
+            cout << "Masukkan NIM mahasiswa: ";
+            getline(cin >> ws, nim);
+            rekomendasiKomunitasSeprodi(k, l, nim);
+        }
+        else if (pilihan == 16)
+        {
+            string namaKom;
+            cout << "Masukkan nama komunitas: ";
+            getline(cin >> ws, namaKom);
+            tentukanKetuaKomunitas(k, l, namaKom);
+        }
+        else if (pilihan == 17)
+        {
+            rekapKeaktifanPerAngkatan(l);
+        }
+        else if (pilihan == 0)
+        {
+            clearBST(root);
+            cout << "Keluar dari program." << endl;
+        }
+        else
+        {
+            cout << "Pilihan tidak valid." << endl;
+        }
     }
 
-    displayList(l);
-    
-
+    return 0;
 }

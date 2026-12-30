@@ -1,29 +1,48 @@
 #include "mhs_ukm.h"
 
-void createListMahasiswa(listMahasiswa &l){
+// ==================== FUNGSIONALITAS UMUM MLL ====================
+
+// I.S. Sembarang.
+// F.S. Terbentuk listMahasiswa kosong dengan first dan last bernilai nullptr.
+void createListMahasiswa(listMahasiswa &l)
+{
     l.first = nullptr;
     l.last = nullptr;
 }
 
-
-void createListKomunitas(listKomunitas &l) {
+// I.S. Sembarang.
+// F.S. Terbentuk listKomunitas kosong dengan first dan last bernilai nullptr.
+void createListKomunitas(listKomunitas &l)
+{
     l.first = nullptr;
     l.last = nullptr;
 }
 
-bool isEmptyMahasiswa(listMahasiswa l){
+// I.S. Terdefinisi listMahasiswa l.
+// F.S. Mengembalikan true jika l kosong, false jika tidak kosong.
+bool isEmptyMahasiswa(listMahasiswa l)
+{
     return l.first == nullptr && l.last == nullptr;
 }
 
-bool isEmptyKomunitas(listKomunitas k){
+// I.S. Terdefinisi listKomunitas k.
+// F.S. Mengembalikan true jika k kosong, false jika tidak kosong.
+bool isEmptyKomunitas(listKomunitas k)
+{
     return k.first == nullptr && k.last == nullptr;
 }
 
-bool isEmptyRelasi(adrMahasiswa p){
+// I.S. Terdefinisi adrMahasiswa p yang tidak nullptr.
+// F.S. Mengembalikan true jika p tidak memiliki relasi, false jika memiliki relasi.
+bool isEmptyRelasi(adrMahasiswa p)
+{
     return p->firstRelasi == nullptr;
 }
 
-adrMahasiswa createElmMahasiswa(string nama, string nim, string prodi, int angkatan){
+// I.S. Terdefinisi data nama, nim, prodi, dan angkatan.
+// F.S. Mengembalikan alamat elemen Mahasiswa baru dengan next, prev, dan firstRelasi bernilai nullptr.
+adrMahasiswa createElmMahasiswa(string nama, string nim, string prodi, int angkatan)
+{
     adrMahasiswa p = new elmMahasiswa;
 
     p->info.nama = nama;
@@ -32,13 +51,15 @@ adrMahasiswa createElmMahasiswa(string nama, string nim, string prodi, int angka
     p->info.angkatan = angkatan;
     p->next = nullptr;
     p->prev = nullptr;
-
     p->firstRelasi = nullptr;
 
     return p;
 }
 
-adrKomunitas createElmKomunitas(string nama,string kode, string kategori){
+// I.S. Terdefinisi data nama, kode, dan kategori komunitas.
+// F.S. Mengembalikan alamat elemen Komunitas baru dengan next dan prev bernilai nullptr.
+adrKomunitas createElmKomunitas(string nama, string kode, string kategori)
+{
     adrKomunitas p = new elmKomunitas;
 
     p->info.nama = nama;
@@ -47,76 +68,96 @@ adrKomunitas createElmKomunitas(string nama,string kode, string kategori){
     p->next = nullptr;
     p->prev = nullptr;
 
-
     return p;
 }
 
-
-adrRelasi createElmRelasi(string jabatan,int poin){
+// I.S. Terdefinisi data jabatan dan poin keaktifan.
+// F.S. Mengembalikan alamat elemen Relasi baru dengan next, prev, dan komunitas bernilai nullptr.
+adrRelasi createElmRelasi(string jabatan, int poin)
+{
     adrRelasi p = new elmRelasi;
 
     p->info.jabatan = jabatan;
     p->info.poin_keaktifan = poin;
     p->next = nullptr;
     p->prev = nullptr;
-
     p->komunitas = nullptr;
 
     return p;
 }
 
-
-
-void addMahasiswa(listMahasiswa &l,adrMahasiswa p){
-    if (isEmptyMahasiswa(l))
+// I.S. Terdefinisi listMahasiswa l dan elemen p.
+// F.S. Elemen p ditambahkan di akhir listMahasiswa l (insert last).
+void addMahasiswa(listMahasiswa &l, adrMahasiswa p)
+{
+    if (p != nullptr)
     {
-        l.first = p;
-        l.last = p;
-    } else {
-        p->prev = l.last;
-        l.last->next = p;
-        l.last = p;
-    }
-    
-}
-
-void addKomunitas(listKomunitas &l, adrKomunitas q){
-   if (isEmptyKomunitas(l))
-    {
-        l.first = q;
-        l.last = q;
-    } else {
-        q->prev = l.last;
-        l.last->next = q;
-        l.last = q;
-    }
-}
-
-
-void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o){
-    adrRelasi temp;
-    q->komunitas = o;
-
-    if (isEmptyRelasi(p))
-    {
-        p->firstRelasi = q;
-    } else {
-        temp = p->firstRelasi;
-        while (temp != nullptr && temp->next != nullptr)
+        if (isEmptyMahasiswa(l))
         {
-            temp = temp->next;
+            l.first = p;
+            l.last = p;
         }
-        temp->next = q;
-        q->prev = temp;
+        else
+        {
+            p->prev = l.last;
+            l.last->next = p;
+            l.last = p;
+        }
     }
-    
 }
 
-adrMahasiswa searchMahasiswa(listMahasiswa l,string nim){
-    adrMahasiswa p,m;
+// I.S. Terdefinisi listKomunitas k dan elemen q.
+// F.S. Elemen q ditambahkan di awal listKomunitas k (insert first).
+void addKomunitas(listKomunitas &k, adrKomunitas q)
+{
+    if (q != nullptr)
+    {
+        if (isEmptyKomunitas(k))
+        {
+            k.first = q;
+            k.last = q;
+        }
+        else
+        {
+            q->next = k.first;
+            k.first->prev = q;
+            k.first = q;
+        }
+    }
+}
 
-    p = l.first;
-    m = nullptr;
+// I.S. Terdefinisi elemen mahasiswa p, relasi q, dan komunitas o.
+// F.S. Relasi q menunjuk ke komunitas o dan ditambahkan di akhir list relasi milik p (insert last).
+void addRelasi(adrMahasiswa &p, adrRelasi q, adrKomunitas o)
+{
+    adrRelasi temp;
+    if (p != nullptr && q != nullptr && o != nullptr)
+    {
+        q->komunitas = o;
+
+        if (isEmptyRelasi(p))
+        {
+            p->firstRelasi = q;
+        }
+        else
+        {
+            temp = p->firstRelasi;
+            while (temp->next != nullptr)
+            {
+                temp = temp->next;
+            }
+            temp->next = q;
+            q->prev = temp;
+        }
+    }
+}
+
+// I.S. Terdefinisi listMahasiswa l dan nim yang dicari.
+// F.S. Mengembalikan alamat elemen Mahasiswa dengan NIM sesuai jika ditemukan, atau nullptr jika tidak ditemukan.
+adrMahasiswa searchMahasiswa(listMahasiswa l, string nim)
+{
+    adrMahasiswa p = l.first;
+    adrMahasiswa m = nullptr;
 
     while (p != nullptr && m == nullptr)
     {
@@ -125,17 +166,16 @@ adrMahasiswa searchMahasiswa(listMahasiswa l,string nim){
             m = p;
         }
         p = p->next;
-        
     }
     return m;
-    
 }
 
-adrKomunitas searchKomunitas(listKomunitas l,string nama){
-    adrKomunitas p,m;
-
-    p = l.first;
-    m = nullptr;
+// I.S. Terdefinisi listKomunitas k dan nama komunitas yang dicari.
+// F.S. Mengembalikan alamat elemen Komunitas dengan nama sesuai jika ditemukan, atau nullptr jika tidak ditemukan.
+adrKomunitas searchKomunitas(listKomunitas k, string nama)
+{
+    adrKomunitas p = k.first;
+    adrKomunitas m = nullptr;
 
     while (p != nullptr && m == nullptr)
     {
@@ -144,188 +184,135 @@ adrKomunitas searchKomunitas(listKomunitas l,string nama){
             m = p;
         }
         p = p->next;
-        
     }
     return m;
-    
 }
 
-void displayList(listMahasiswa l){
-    adrMahasiswa p;
-    adrRelasi q;
-
-    p = l.first;
-
-    while (p != nullptr)
+// I.S. Terdefinisi listMahasiswa l.
+// F.S. Menampilkan seluruh mahasiswa (parent) beserta daftar komunitas (child) yang diikutinya.
+void displayList(listMahasiswa l)
+{
+    if (isEmptyMahasiswa(l))
     {
-        cout << "Mahasiswa: "<< p->info.nama << " (" << p->info.nim << ") " << endl;
-        cout << "Relasi: " << endl ;
-
-        q = p->firstRelasi;
-        while (q != nullptr)
-        {
-            
-            cout << q->info.jabatan << " -> " << q->komunitas->info.nama << endl;
-            q = q->next;
-        }
-        
-        cout << endl;
-        p = p->next;
+        cout << "Data mahasiswa masih kosong." << endl;
     }
-    
-}
-
-
-void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l){
-    int terbanyak,count;
-    adrKomunitas o,elmAnggotaTerbanyak;
-    adrMahasiswa p;
-    adrRelasi q;
-
-    o = k.first;
-    terbanyak = 0;
-
-    while (o != nullptr)
+    else
     {
-        count = 0;
-
-        p = l.first;
-        while (p!=nullptr)
+        adrMahasiswa p = l.first;
+        while (p != nullptr)
         {
-            q = p->firstRelasi;
-            while (q!= nullptr)
+            cout << "Mahasiswa: " << p->info.nama
+                 << " | NIM: " << p->info.nim
+                 << " | Prodi: " << p->info.prodi
+                 << " | Angkatan: " << p->info.angkatan << endl;
+            cout << "Komunitas:" << endl;
+
+            adrRelasi q = p->firstRelasi;
+            if (q == nullptr)
             {
-                if (q->komunitas == o)
+                cout << "  - (Belum bergabung komunitas)" << endl;
+            }
+            else
+            {
+                while (q != nullptr)
                 {
-                    count = count + 1;
+                    cout << "  - " << q->komunitas->info.nama
+                         << " [" << q->komunitas->info.kategori << "]"
+                         << " | Jabatan: " << q->info.jabatan
+                         << " | Poin: " << q->info.poin_keaktifan << endl;
+                    q = q->next;
                 }
-                q = q->next;
             }
 
+            cout << endl;
             p = p->next;
         }
-
-        if (count > terbanyak)
-        {
-            terbanyak = count;
-            elmAnggotaTerbanyak = o;
-        }
-        
-        cout << o->info.nama << " memiliki " << count << " anggota" << endl;
-        o = o->next;
-    }
-
-    cout << "Komunitas dengan anggota terbanyak: ";
-    cout << elmAnggotaTerbanyak->info.nama << endl;
-    
-}
-
-int hitungTotalPoin(adrMahasiswa p) {
-    int total = 0;
-    adrRelasi q = p->firstRelasi;
-
-    while (q != nullptr) {
-        total += q->info.poin_keaktifan;
-        q = q->next;
-    }
-
-    return total;
-}
-
-adrBST createElmBST(adrMahasiswa p, int total) {
-    adrBST baru = new elmBST;
-
-    baru->mahasiswa = p;
-    baru->totalPoin = total;
-    baru->left = nullptr;
-    baru->right = nullptr;
-
-    return baru;
-}
-
-void insertBST(adrBST &root, adrBST p) {
-    if (root == nullptr) {
-        root = p;
-    } else if (p->totalPoin < root->totalPoin) {
-        insertBST(root->left, p);
-    } else {
-        insertBST(root->right, p);
     }
 }
 
-void tampilkan5Mahasiswa(adrBST root, int &jumlah) {
-    if (root != nullptr && jumlah < 5) {
-        tampilkan5Mahasiswa(root->right, jumlah);
-
-        if (jumlah < 5) {
-            jumlah++;
-
-            cout << jumlah << ". "
-                 << root->mahasiswa->info.nama
-                 << " | NIM: "
-                 << root->mahasiswa->info.nim
-                 << " | Total Poin: "
-                 << root->totalPoin << endl;
-        }
-
-        tampilkan5Mahasiswa(root->left, jumlah);
-    }
-}
-
-int countKomunitas(adrMahasiswa p){
-    int count = 0;
-    if (p != nullptr)
+// I.S. Terdefinisi listKomunitas k dan listMahasiswa l.
+// F.S. Menampilkan seluruh komunitas (child) beserta daftar mahasiswa (parent) anggotanya.
+void displayKomunitasWithMahasiswa(listKomunitas k, listMahasiswa l)
+{
+    if (isEmptyKomunitas(k))
     {
-        adrRelasi q = p->firstRelasi;
-        while (q != nullptr)
-        {
-            count = count + 1;
-            q = q->next;
-        }
+        cout << "Data komunitas masih kosong." << endl;
     }
-    return count;
-}
-
-bool isSudahBergabung(adrMahasiswa p, adrKomunitas o){
-    bool found = false;
-    if (p != nullptr && o != nullptr)
+    else
     {
-        adrRelasi q = p->firstRelasi;
-        while (q != nullptr && !found)
+        adrKomunitas o = k.first;
+        while (o != nullptr)
         {
-            if (q->komunitas == o)
+            cout << "Komunitas: " << o->info.nama
+                 << " | Kode: " << o->info.kode
+                 << " | Kategori: " << o->info.kategori << endl;
+            cout << "Anggota:" << endl;
+
+            int jumlah = 0;
+            adrMahasiswa p = l.first;
+            while (p != nullptr)
             {
-                found = true;
+                adrRelasi q = p->firstRelasi;
+                while (q != nullptr)
+                {
+                    if (q->komunitas == o)
+                    {
+                        jumlah = jumlah + 1;
+                        cout << "  - " << p->info.nama
+                             << " (" << p->info.nim << ")"
+                             << " | Prodi: " << p->info.prodi
+                             << " | Jabatan: " << q->info.jabatan
+                             << " | Poin: " << q->info.poin_keaktifan << endl;
+                    }
+                    q = q->next;
+                }
+                p = p->next;
             }
-            q = q->next;
+
+            if (jumlah == 0)
+            {
+                cout << "  - (Belum ada anggota)" << endl;
+            }
+
+            cout << endl;
+            o = o->next;
         }
     }
-    return found;
 }
 
-bool cekBatasKomunitas(adrMahasiswa p, adrKomunitas o){
-    bool boleh = false;
-    if (p != nullptr && o != nullptr)
+// I.S. Terdefinisi elemen mahasiswa p dan pointer relasi target yang ada pada list relasi p.
+// F.S. Node relasi target dilepas dari list relasi milik p dan memorinya dibebaskan.
+static void unlinkAndDeleteRelasi(adrMahasiswa &p, adrRelasi target)
+{
+    if (target == p->firstRelasi && target->next == nullptr)
     {
-        if (countKomunitas(p) >= 3)
-        {
-            cout << "Gagal: Mahasiswa " << p->info.nama
-                 << " sudah mencapai batas maksimal 3 komunitas." << endl;
-        }
-        else if (isSudahBergabung(p, o))
-        {
-            cout << "Gagal: Mahasiswa " << p->info.nama
-                 << " sudah tergabung di komunitas " << o->info.nama << "." << endl;
-        }
-        else
-        {
-            boleh = true;
-        }
+        p->firstRelasi = nullptr;
     }
-    return boleh;
+    else if (target == p->firstRelasi)
+    {
+        p->firstRelasi = target->next;
+        p->firstRelasi->prev = nullptr;
+    }
+    else if (target->next == nullptr)
+    {
+        target->prev->next = nullptr;
+    }
+    else
+    {
+        target->prev->next = target->next;
+        target->next->prev = target->prev;
+    }
+
+    target->next = nullptr;
+    target->prev = nullptr;
+    target->komunitas = nullptr;
+    delete target;
 }
 
-void deleteRelasi(adrMahasiswa &p, adrKomunitas o){
+// I.S. Terdefinisi elemen mahasiswa p dan komunitas o.
+// F.S. Relasi antara p dan o dihapus dari list relasi milik p dan memorinya dibebaskan.
+void deleteRelasi(adrMahasiswa &p, adrKomunitas o)
+{
     if (p != nullptr && o != nullptr)
     {
         adrRelasi q = p->firstRelasi;
@@ -341,34 +328,15 @@ void deleteRelasi(adrMahasiswa &p, adrKomunitas o){
 
         if (target != nullptr)
         {
-            if (target == p->firstRelasi && target->next == nullptr)
-            {
-                p->firstRelasi = nullptr;
-            }
-            else if (target == p->firstRelasi)
-            {
-                p->firstRelasi = target->next;
-                p->firstRelasi->prev = nullptr;
-            }
-            else if (target->next == nullptr)
-            {
-                target->prev->next = nullptr;
-            }
-            else
-            {
-                target->prev->next = target->next;
-                target->next->prev = target->prev;
-            }
-
-            target->next = nullptr;
-            target->prev = nullptr;
-            target->komunitas = nullptr;
-            delete target;
+            unlinkAndDeleteRelasi(p, target);
         }
     }
 }
 
-void deleteMahasiswa(listMahasiswa &l, string nim){
+// I.S. Terdefinisi listMahasiswa l dan nim mahasiswa yang akan dihapus.
+// F.S. Elemen mahasiswa beserta seluruh relasinya dihapus dari l dan memorinya dibebaskan.
+void deleteMahasiswa(listMahasiswa &l, string nim)
+{
     adrMahasiswa p = searchMahasiswa(l, nim);
     if (p != nullptr)
     {
@@ -411,7 +379,10 @@ void deleteMahasiswa(listMahasiswa &l, string nim){
     }
 }
 
-void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama){
+// I.S. Terdefinisi listKomunitas k, listMahasiswa l, dan nama komunitas yang akan dihapus.
+// F.S. Seluruh relasi yang mengarah ke komunitas tersebut dan elemen komunitasnya dihapus.
+void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama)
+{
     adrKomunitas o = searchKomunitas(k, nama);
     if (o != nullptr)
     {
@@ -424,29 +395,7 @@ void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama){
                 adrRelasi nextQ = q->next;
                 if (q->komunitas == o)
                 {
-                    if (q == p->firstRelasi && q->next == nullptr)
-                    {
-                        p->firstRelasi = nullptr;
-                    }
-                    else if (q == p->firstRelasi)
-                    {
-                        p->firstRelasi = q->next;
-                        p->firstRelasi->prev = nullptr;
-                    }
-                    else if (q->next == nullptr)
-                    {
-                        q->prev->next = nullptr;
-                    }
-                    else
-                    {
-                        q->prev->next = q->next;
-                        q->next->prev = q->prev;
-                    }
-
-                    q->next = nullptr;
-                    q->prev = nullptr;
-                    q->komunitas = nullptr;
-                    delete q;
+                    unlinkAndDeleteRelasi(p, q);
                 }
                 q = nextQ;
             }
@@ -480,111 +429,752 @@ void deleteKomunitas(listKomunitas &k, listMahasiswa &l, string nama){
     }
 }
 
-void countChildFromParent(listMahasiswa l, string nim){
-    adrMahasiswa p;
-    adrRelasi q;
-    int count = 0;
-
-    p = searchMahasiswa(l, nim);
-
-    q = p->firstRelasi;
-
-    while (q!= nullptr)
+// I.S. Terdefinisi listMahasiswa l dan nim mahasiswa.
+// F.S. Menampilkan jumlah komunitas yang diikuti mahasiswa tersebut (atau pesan jika tidak ditemukan).
+void countChildFromParent(listMahasiswa l, string nim)
+{
+    adrMahasiswa p = searchMahasiswa(l, nim);
+    if (p == nullptr)
     {
-        count = count+1;
-        q = q->next;
+        cout << "Mahasiswa dengan NIM " << nim << " tidak ditemukan." << endl;
     }
-    
-    cout << "mahasiswa nim: "<< nim << " memiliki " << count << " komunitas"  << endl;
-
+    else
+    {
+        int count = countKomunitas(p);
+        cout << "Mahasiswa " << p->info.nama << " (NIM: " << nim << ") mengikuti "
+             << count << " komunitas." << endl;
+    }
 }
 
-void countParentFromChild(listMahasiswa l, string nama_k){
-    adrMahasiswa adrMhs;
-    adrRelasi adrRel;
-    int count = 0;
-
-    adrMhs = l.first;
-
-    while (adrMhs != nullptr)
+// I.S. Terdefinisi listKomunitas k, listMahasiswa l, dan nama komunitas.
+// F.S. Menampilkan jumlah mahasiswa yang tergabung pada komunitas tersebut.
+void countParentFromChild(listKomunitas k, listMahasiswa l, string nama_k)
+{
+    adrKomunitas o = searchKomunitas(k, nama_k);
+    if (o == nullptr)
     {
-        adrRel = adrMhs->firstRelasi;
-        while (adrRel != nullptr)
+        cout << "Komunitas " << nama_k << " tidak ditemukan." << endl;
+    }
+    else
+    {
+        int count = 0;
+        adrMahasiswa adrMhs = l.first;
+        while (adrMhs != nullptr)
         {
-            if (adrRel->komunitas->info.nama == nama_k)
+            if (isSudahBergabung(adrMhs, o))
             {
-                count = count +1;
+                count = count + 1;
             }
-            adrRel = adrRel->next;
-            
+            adrMhs = adrMhs->next;
         }
-            
-        adrMhs = adrMhs->next;
+
+        cout << "Komunitas " << nama_k << " memiliki " << count << " anggota." << endl;
     }
-    
-    cout << "komunitas " << nama_k << " memiliki " << count << " parent"<< endl;
 }
 
-void getMinValueBST(adrBST root){
-    adrBST p = root;
+// ==================== FUNGSIONALITAS UMUM BST ====================
 
-    while (p!= nullptr && p->left != nullptr)
+// I.S. Terdefinisi adrMahasiswa p dan total poin keaktifan.
+// F.S. Mengembalikan alamat node BST baru dengan key totalPoin.
+adrBST createElmBST(adrMahasiswa p, int total)
+{
+    adrBST baru = new elmBST;
+
+    baru->mahasiswa = p;
+    baru->totalPoin = total;
+    baru->left = nullptr;
+    baru->right = nullptr;
+
+    return baru;
+}
+
+// I.S. Terdefinisi akar BST root dan node baru p.
+// F.S. Node p disisipkan ke dalam BST berdasarkan key totalPoin.
+void insertBST(adrBST &root, adrBST p)
+{
+    if (p != nullptr)
+    {
+        if (root == nullptr)
+        {
+            root = p;
+        }
+        else if (p->totalPoin < root->totalPoin)
+        {
+            insertBST(root->left, p);
+        }
+        else
+        {
+            insertBST(root->right, p);
+        }
+    }
+}
+
+// I.S. Terdefinisi akar BST root dan nilai key totalPoin yang dicari.
+// F.S. Mengembalikan alamat node BST dengan key sesuai jika ditemukan, atau nullptr jika tidak ditemukan.
+adrBST searchBST(adrBST root, int key)
+{
+    adrBST hasil = nullptr;
+    if (root != nullptr)
+    {
+        if (key == root->totalPoin)
+        {
+            hasil = root;
+        }
+        else if (key < root->totalPoin)
+        {
+            hasil = searchBST(root->left, key);
+        }
+        else
+        {
+            hasil = searchBST(root->right, key);
+        }
+    }
+    return hasil;
+}
+
+// I.S. Terdefinisi akar subpohon BST root.
+// F.S. Mengembalikan alamat node dengan key terkecil pada subpohon root.
+static adrBST findMinNodeBST(adrBST root)
+{
+    adrBST p = root;
+    while (p != nullptr && p->left != nullptr)
     {
         p = p->left;
     }
+    return p;
 }
 
-void getMaxValueBST(adrBST root){
-    adrBST p = root;
-
-    while (p!= nullptr && p->right != nullptr)
+// I.S. Terdefinisi akar BST root, key, target mahasiswa, dan flag pencocokan mahasiswa.
+// F.S. Node target dihapus dari BST dengan menangani kasus daun, satu anak, dan dua anak.
+static void removeNodeBST(adrBST &root, int key, adrMahasiswa target, bool matchMhs)
+{
+    if (root != nullptr)
     {
-        p = p->right;
+        if (key < root->totalPoin)
+        {
+            removeNodeBST(root->left, key, target, matchMhs);
+        }
+        else if (key > root->totalPoin)
+        {
+            removeNodeBST(root->right, key, target, matchMhs);
+        }
+        else if (matchMhs && root->mahasiswa != target)
+        {
+            // Nilai totalPoin yang sama selalu masuk ke subpohon kanan saat insertBST.
+            removeNodeBST(root->right, key, target, matchMhs);
+        }
+        else
+        {
+            if (root->left == nullptr && root->right == nullptr)
+            {
+                delete root;
+                root = nullptr;
+            }
+            else if (root->left == nullptr)
+            {
+                adrBST temp = root;
+                root = root->right;
+                temp->right = nullptr;
+                delete temp;
+            }
+            else if (root->right == nullptr)
+            {
+                adrBST temp = root;
+                root = root->left;
+                temp->left = nullptr;
+                delete temp;
+            }
+            else
+            {
+                adrBST succ = findMinNodeBST(root->right);
+                root->totalPoin = succ->totalPoin;
+                root->mahasiswa = succ->mahasiswa;
+                removeNodeBST(root->right, succ->totalPoin, succ->mahasiswa, true);
+            }
+        }
     }
 }
 
-int countNodeBST(adrBST root) {
-    if (root == nullptr) {
-        return 0;
+// I.S. Terdefinisi akar BST root dan key totalPoin yang akan dihapus.
+// F.S. Node dengan key tersebut dihapus dari BST (menangani kasus daun, 1 anak, dan 2 anak).
+void deleteNodeBST(adrBST &root, int key)
+{
+    removeNodeBST(root, key, nullptr, false);
+}
+
+// I.S. Terdefinisi akar BST root, pointer mahasiswa mhs, dan total poin lama.
+// F.S. Node BST milik mhs dengan key oldTotalPoin dihapus dari BST jika ada.
+void deleteMahasiswaBST(adrBST &root, adrMahasiswa mhs, int oldTotalPoin)
+{
+    removeNodeBST(root, oldTotalPoin, mhs, true);
+}
+
+// I.S. Terdefinisi akar BST root.
+// F.S. Seluruh node dalam BST dibebaskan dan root bernilai nullptr.
+void clearBST(adrBST &root)
+{
+    if (root != nullptr)
+    {
+        clearBST(root->left);
+        clearBST(root->right);
+        root->left = nullptr;
+        root->right = nullptr;
+        delete root;
+        root = nullptr;
     }
-    return 1 + countNodeBST(root->left) + countNodeBST(root->right);
 }
 
-
-int heightTreeBST(adrBST root) {
-    if (root == nullptr) {
-        return -1;
-    }
-
-    int leftHeight = heightTreeBST(root->left);
-    int rightHeight = heightTreeBST(root->right);
-
-    if (leftHeight > rightHeight) {
-        return 1 + leftHeight;
-    } else {
-        return 1 + rightHeight;
+// I.S. Terdefinisi akar BST root dan listMahasiswa l.
+// F.S. Seluruh node BST dibersihkan lalu dibangun ulang sesuai total poin terbaru setiap mahasiswa di l.
+void rebuildBST(adrBST &root, listMahasiswa l)
+{
+    clearBST(root);
+    adrMahasiswa temp = l.first;
+    while (temp != nullptr)
+    {
+        int total = hitungTotalPoin(temp);
+        adrBST baru = createElmBST(temp, total);
+        insertBST(root, baru);
+        temp = temp->next;
     }
 }
 
-void inOrderBST(adrBST root) {
-    if (root == nullptr) return;
-    inOrderBST(root->left);
-    cout << root->totalPoin << " ";
-    inOrderBST(root->right);
+// I.S. Terdefinisi akar BST root.
+// F.S. Menampilkan node dengan total poin minimum pada BST.
+void getMinValueBST(adrBST root)
+{
+    if (root == nullptr)
+    {
+        cout << "BST masih kosong." << endl;
+    }
+    else
+    {
+        adrBST p = findMinNodeBST(root);
+        cout << "Nilai Minimum BST: " << p->totalPoin
+             << " (Mahasiswa: " << p->mahasiswa->info.nama
+             << ", NIM: " << p->mahasiswa->info.nim << ")" << endl;
+    }
 }
 
-
-void preOrderBST(adrBST root) {
-    if (root == nullptr) return;
-    cout << root->totalPoin << " ";
-    preOrderBST(root->left);
-    preOrderBST(root->right);
+// I.S. Terdefinisi akar BST root.
+// F.S. Menampilkan node dengan total poin maksimum pada BST.
+void getMaxValueBST(adrBST root)
+{
+    if (root == nullptr)
+    {
+        cout << "BST masih kosong." << endl;
+    }
+    else
+    {
+        adrBST p = root;
+        while (p->right != nullptr)
+        {
+            p = p->right;
+        }
+        cout << "Nilai Maksimum BST: " << p->totalPoin
+             << " (Mahasiswa: " << p->mahasiswa->info.nama
+             << ", NIM: " << p->mahasiswa->info.nim << ")" << endl;
+    }
 }
 
+// I.S. Terdefinisi akar BST root.
+// F.S. Mengembalikan jumlah total node pada BST.
+int countNodeBST(adrBST root)
+{
+    int count = 0;
+    if (root != nullptr)
+    {
+        count = 1 + countNodeBST(root->left) + countNodeBST(root->right);
+    }
+    return count;
+}
 
-void postOrderBST(adrBST root) {
-    if (root == nullptr) return;
-    postOrderBST(root->left);
-    postOrderBST(root->right);
-    cout << root->totalPoin << " ";
+// I.S. Terdefinisi akar BST root.
+// F.S. Mengembalikan tinggi pohon BST (-1 jika kosong).
+int heightTreeBST(adrBST root)
+{
+    int height = -1;
+    if (root != nullptr)
+    {
+        int leftHeight = heightTreeBST(root->left);
+        int rightHeight = heightTreeBST(root->right);
+
+        if (leftHeight > rightHeight)
+        {
+            height = 1 + leftHeight;
+        }
+        else
+        {
+            height = 1 + rightHeight;
+        }
+    }
+    return height;
+}
+
+// I.S. Terdefinisi akar BST root.
+// F.S. Menampilkan isi BST secara traversal in-order (ascending totalPoin).
+void inOrderBST(adrBST root)
+{
+    if (root != nullptr)
+    {
+        inOrderBST(root->left);
+        cout << root->mahasiswa->info.nama << "(" << root->totalPoin << ") ";
+        inOrderBST(root->right);
+    }
+}
+
+// I.S. Terdefinisi akar BST root.
+// F.S. Menampilkan isi BST secara traversal pre-order.
+void preOrderBST(adrBST root)
+{
+    if (root != nullptr)
+    {
+        cout << root->mahasiswa->info.nama << "(" << root->totalPoin << ") ";
+        preOrderBST(root->left);
+        preOrderBST(root->right);
+    }
+}
+
+// I.S. Terdefinisi akar BST root.
+// F.S. Menampilkan isi BST secara traversal post-order.
+void postOrderBST(adrBST root)
+{
+    if (root != nullptr)
+    {
+        postOrderBST(root->left);
+        postOrderBST(root->right);
+        cout << root->mahasiswa->info.nama << "(" << root->totalPoin << ") ";
+    }
+}
+
+// ==================== FUNGSIONALITAS KHUSUS TOPIK 9 ====================
+
+// I.S. Terdefinisi mahasiswa p.
+// F.S. Mengembalikan jumlah total poin keaktifan dari seluruh relasi milik p.
+int hitungTotalPoin(adrMahasiswa p)
+{
+    int total = 0;
+    if (p != nullptr)
+    {
+        adrRelasi q = p->firstRelasi;
+        while (q != nullptr)
+        {
+            total = total + q->info.poin_keaktifan;
+            q = q->next;
+        }
+    }
+    return total;
+}
+
+// I.S. Terdefinisi listMahasiswa l, listKomunitas k, root BST, nim, namaKomunitas, dan tambahanPoin.
+// F.S. Poin keaktifan mahasiswa di komunitas tersebut bertambah dan node BST mahasiswa diperbarui.
+void tambahPoinKeaktifan(listMahasiswa &l, listKomunitas k, adrBST &root, string nim, string namaKomunitas, int tambahanPoin)
+{
+    adrMahasiswa p = searchMahasiswa(l, nim);
+    adrKomunitas o = searchKomunitas(k, namaKomunitas);
+
+    if (p == nullptr)
+    {
+        cout << "Gagal: Mahasiswa dengan NIM " << nim << " tidak ditemukan." << endl;
+    }
+    else if (o == nullptr)
+    {
+        cout << "Gagal: Komunitas " << namaKomunitas << " tidak ditemukan." << endl;
+    }
+    else
+    {
+        adrRelasi q = p->firstRelasi;
+        adrRelasi target = nullptr;
+        while (q != nullptr && target == nullptr)
+        {
+            if (q->komunitas == o)
+            {
+                target = q;
+            }
+            q = q->next;
+        }
+
+        if (target == nullptr)
+        {
+            cout << "Gagal: Mahasiswa " << p->info.nama
+                 << " belum bergabung di komunitas " << o->info.nama << "." << endl;
+        }
+        else
+        {
+            int oldTotal = hitungTotalPoin(p);
+            int poinLama = target->info.poin_keaktifan;
+            target->info.poin_keaktifan = poinLama + tambahanPoin;
+            int newTotal = hitungTotalPoin(p);
+
+            deleteMahasiswaBST(root, p, oldTotal);
+            insertBST(root, createElmBST(p, newTotal));
+
+            cout << "Berhasil memperbarui poin " << p->info.nama
+                 << " di komunitas " << o->info.nama << ": "
+                 << poinLama << " -> " << target->info.poin_keaktifan
+                 << " (Total Poin BST: " << oldTotal << " -> " << newTotal << ")." << endl;
+        }
+    }
+}
+
+// I.S. Terdefinisi akar BST root dan penghitung jumlah = 0.
+// F.S. Menampilkan maksimal 5 mahasiswa paling aktif secara menurun berdasarkan total poin.
+void tampilkan5Mahasiswa(adrBST root, int &jumlah)
+{
+    if (root != nullptr && jumlah < 5)
+    {
+        tampilkan5Mahasiswa(root->right, jumlah);
+
+        if (jumlah < 5)
+        {
+            jumlah = jumlah + 1;
+            cout << jumlah << ". "
+                 << root->mahasiswa->info.nama
+                 << " | NIM: " << root->mahasiswa->info.nim
+                 << " | Total Poin: " << root->totalPoin << endl;
+        }
+
+        tampilkan5Mahasiswa(root->left, jumlah);
+    }
+}
+
+// I.S. Terdefinisi elemen komunitas o dan listMahasiswa l.
+// F.S. Mengembalikan jumlah anggota yang tergabung pada komunitas o.
+static int hitungAnggotaKomunitas(adrKomunitas o, listMahasiswa l)
+{
+    int count = 0;
+    adrMahasiswa p = l.first;
+    while (p != nullptr)
+    {
+        if (isSudahBergabung(p, o))
+        {
+            count = count + 1;
+        }
+        p = p->next;
+    }
+    return count;
+}
+
+// I.S. Terdefinisi listKomunitas k dan listMahasiswa l.
+// F.S. Menampilkan jumlah anggota setiap komunitas dan komunitas dengan anggota terbanyak per kategori.
+void komunitasAnggotaTerbanyak(listKomunitas k, listMahasiswa l)
+{
+    if (isEmptyKomunitas(k))
+    {
+        cout << "Data komunitas masih kosong." << endl;
+    }
+    else
+    {
+        adrKomunitas o = k.first;
+        while (o != nullptr)
+        {
+            bool sudahDiproses = false;
+            adrKomunitas prev = k.first;
+            while (prev != o && !sudahDiproses)
+            {
+                if (prev->info.kategori == o->info.kategori)
+                {
+                    sudahDiproses = true;
+                }
+                prev = prev->next;
+            }
+
+            if (!sudahDiproses)
+            {
+                cout << "Kategori: " << o->info.kategori << endl;
+                int terbanyak = -1;
+                adrKomunitas elmTerbanyak = nullptr;
+
+                adrKomunitas curr = o;
+                while (curr != nullptr)
+                {
+                    if (curr->info.kategori == o->info.kategori)
+                    {
+                        int count = hitungAnggotaKomunitas(curr, l);
+                        cout << "  - " << curr->info.nama << " memiliki " << count << " anggota" << endl;
+
+                        if (count > terbanyak)
+                        {
+                            terbanyak = count;
+                            elmTerbanyak = curr;
+                        }
+                    }
+                    curr = curr->next;
+                }
+
+                if (elmTerbanyak != nullptr)
+                {
+                    cout << "  => Terbanyak di kategori " << o->info.kategori << ": "
+                         << elmTerbanyak->info.nama << " (" << terbanyak << " anggota)" << endl;
+                }
+            }
+
+            o = o->next;
+        }
+    }
+}
+
+// I.S. Terdefinisi elemen mahasiswa p.
+// F.S. Mengembalikan jumlah komunitas yang sedang diikuti mahasiswa p.
+int countKomunitas(adrMahasiswa p)
+{
+    int count = 0;
+    if (p != nullptr)
+    {
+        adrRelasi q = p->firstRelasi;
+        while (q != nullptr)
+        {
+            count = count + 1;
+            q = q->next;
+        }
+    }
+    return count;
+}
+
+// I.S. Terdefinisi elemen mahasiswa p dan komunitas o.
+// F.S. Mengembalikan true jika p sudah berelasi dengan o, false jika belum.
+bool isSudahBergabung(adrMahasiswa p, adrKomunitas o)
+{
+    bool found = false;
+    if (p != nullptr && o != nullptr)
+    {
+        adrRelasi q = p->firstRelasi;
+        while (q != nullptr && !found)
+        {
+            if (q->komunitas == o)
+            {
+                found = true;
+            }
+            q = q->next;
+        }
+    }
+    return found;
+}
+
+// I.S. Terdefinisi elemen mahasiswa p dan komunitas o.
+// F.S. Mengembalikan true jika p belum tergabung di o dan jumlah komunitasnya < 3, false jika tidak memenuhi.
+bool cekBatasKomunitas(adrMahasiswa p, adrKomunitas o)
+{
+    bool boleh = false;
+    if (p != nullptr && o != nullptr)
+    {
+        if (countKomunitas(p) >= 3)
+        {
+            cout << "Gagal: Mahasiswa " << p->info.nama
+                 << " sudah mencapai batas maksimal 3 komunitas." << endl;
+        }
+        else if (isSudahBergabung(p, o))
+        {
+            cout << "Gagal: Mahasiswa " << p->info.nama
+                 << " sudah tergabung di komunitas " << o->info.nama << "." << endl;
+        }
+        else
+        {
+            boleh = true;
+        }
+    }
+    return boleh;
+}
+
+// ==================== FUNGSIONALITAS OPSIONAL ====================
+
+// I.S. Terdefinisi listKomunitas k, listMahasiswa l, dan nim mahasiswa target.
+// F.S. Menampilkan rekomendasi komunitas yang belum diikuti target berdasarkan banyaknya mahasiswa seprodi yang bergabung.
+void rekomendasiKomunitasSeprodi(listKomunitas k, listMahasiswa l, string nim)
+{
+    adrMahasiswa target = searchMahasiswa(l, nim);
+    if (target == nullptr)
+    {
+        cout << "Mahasiswa dengan NIM " << nim << " tidak ditemukan." << endl;
+    }
+    else if (isEmptyKomunitas(k))
+    {
+        cout << "Data komunitas masih kosong." << endl;
+    }
+    else
+    {
+        string prodiTarget = target->info.prodi;
+        cout << "Rekomendasi komunitas untuk " << target->info.nama
+             << " (Prodi: " << prodiTarget << "):" << endl;
+
+        int maxPeminat = 0;
+        adrKomunitas bestKomunitas = nullptr;
+        int kandidat = 0;
+
+        adrKomunitas o = k.first;
+        while (o != nullptr)
+        {
+            if (!isSudahBergabung(target, o))
+            {
+                kandidat = kandidat + 1;
+                int jumlahSeprodi = 0;
+                adrMahasiswa p = l.first;
+                while (p != nullptr)
+                {
+                    if (p != target && p->info.prodi == prodiTarget && isSudahBergabung(p, o))
+                    {
+                        jumlahSeprodi = jumlahSeprodi + 1;
+                    }
+                    p = p->next;
+                }
+
+                cout << "  - " << o->info.nama << " [" << o->info.kategori << "]"
+                     << " -> diikuti " << jumlahSeprodi << " mahasiswa seprodi" << endl;
+
+                if (jumlahSeprodi > maxPeminat)
+                {
+                    maxPeminat = jumlahSeprodi;
+                    bestKomunitas = o;
+                }
+            }
+            o = o->next;
+        }
+
+        if (kandidat == 0)
+        {
+            cout << "Mahasiswa sudah bergabung di seluruh komunitas yang tersedia." << endl;
+        }
+        else if (bestKomunitas != nullptr)
+        {
+            cout << "=> Rekomendasi Utama: " << bestKomunitas->info.nama
+                 << " (" << maxPeminat << " mahasiswa prodi " << prodiTarget << ")" << endl;
+        }
+        else
+        {
+            cout << "=> Belum ada mahasiswa prodi " << prodiTarget
+                 << " pada komunitas yang belum diikuti." << endl;
+        }
+    }
+}
+
+// I.S. Terdefinisi listKomunitas k, listMahasiswa l, dan nama komunitas target.
+// F.S. Menentukan anggota dengan poin keaktifan tertinggi di komunitas tersebut dan menetapkannya sebagai ketua.
+void tentukanKetuaKomunitas(listKomunitas k, listMahasiswa l, string namaKomunitas)
+{
+    adrKomunitas o = searchKomunitas(k, namaKomunitas);
+    if (o == nullptr)
+    {
+        cout << "Komunitas " << namaKomunitas << " tidak ditemukan." << endl;
+    }
+    else
+    {
+        adrMahasiswa calonKetua = nullptr;
+        adrRelasi relasiTerbaik = nullptr;
+        int poinTertinggi = -1;
+
+        adrMahasiswa p = l.first;
+        while (p != nullptr)
+        {
+            adrRelasi q = p->firstRelasi;
+            while (q != nullptr)
+            {
+                if (q->komunitas == o)
+                {
+                    if (q->info.poin_keaktifan > poinTertinggi)
+                    {
+                        poinTertinggi = q->info.poin_keaktifan;
+                        calonKetua = p;
+                        relasiTerbaik = q;
+                    }
+                }
+                q = q->next;
+            }
+            p = p->next;
+        }
+
+        if (calonKetua == nullptr)
+        {
+            cout << "Komunitas " << namaKomunitas << " belum memiliki anggota." << endl;
+        }
+        else
+        {
+            // Jabatan ketua sebelumnya pada komunitas tersebut disesuaikan menjadi anggota.
+            adrMahasiswa mhs = l.first;
+            while (mhs != nullptr)
+            {
+                adrRelasi r = mhs->firstRelasi;
+                while (r != nullptr)
+                {
+                    if (r->komunitas == o && r != relasiTerbaik && r->info.jabatan == "ketua")
+                    {
+                        r->info.jabatan = "anggota";
+                    }
+                    r = r->next;
+                }
+                mhs = mhs->next;
+            }
+
+            relasiTerbaik->info.jabatan = "ketua";
+            cout << "Ketua komunitas " << o->info.nama << " ditetapkan: "
+                 << calonKetua->info.nama << " (NIM: " << calonKetua->info.nim
+                 << ") dengan poin keaktifan tertinggi = " << poinTertinggi << "." << endl;
+        }
+    }
+}
+
+// I.S. Terdefinisi listMahasiswa l.
+// F.S. Menampilkan rekap jumlah mahasiswa, total poin, rata-rata poin, dan mahasiswa teraktif per angkatan.
+void rekapKeaktifanPerAngkatan(listMahasiswa l)
+{
+    if (isEmptyMahasiswa(l))
+    {
+        cout << "Data mahasiswa masih kosong." << endl;
+    }
+    else
+    {
+        cout << "=== REKAP KEAKTIFAN PER ANGKATAN ===" << endl;
+        adrMahasiswa p = l.first;
+        while (p != nullptr)
+        {
+            bool sudahDiproses = false;
+            adrMahasiswa prev = l.first;
+            while (prev != p && !sudahDiproses)
+            {
+                if (prev->info.angkatan == p->info.angkatan)
+                {
+                    sudahDiproses = true;
+                }
+                prev = prev->next;
+            }
+
+            if (!sudahDiproses)
+            {
+                int jumlahMhs = 0;
+                int totalPoinAngkatan = 0;
+                int topPoin = -1;
+                adrMahasiswa topMhs = nullptr;
+
+                adrMahasiswa curr = p;
+                while (curr != nullptr)
+                {
+                    if (curr->info.angkatan == p->info.angkatan)
+                    {
+                        jumlahMhs = jumlahMhs + 1;
+                        int poinMhs = hitungTotalPoin(curr);
+                        totalPoinAngkatan = totalPoinAngkatan + poinMhs;
+
+                        if (poinMhs > topPoin)
+                        {
+                            topPoin = poinMhs;
+                            topMhs = curr;
+                        }
+                    }
+                    curr = curr->next;
+                }
+
+                double rataRata = (double)totalPoinAngkatan / jumlahMhs;
+                cout << "Angkatan " << p->info.angkatan << ":" << endl;
+                cout << "  - Jumlah Mahasiswa : " << jumlahMhs << endl;
+                cout << "  - Total Poin       : " << totalPoinAngkatan << endl;
+                cout << "  - Rata-rata Poin   : " << rataRata << endl;
+                if (topMhs != nullptr)
+                {
+                    cout << "  - Teraktif         : " << topMhs->info.nama
+                         << " (" << topMhs->info.nim << ", " << topPoin << " poin)" << endl;
+                }
+            }
+
+            p = p->next;
+        }
+    }
 }
