@@ -1,7 +1,5 @@
 #include "mhs_ukm.h"
 
-// I.S. Terdefinisi listMahasiswa l, listKomunitas k, dan akar BST root kosong.
-// F.S. Data awal mahasiswa, komunitas, relasi, dan BST terisi untuk simulasi awal.
 void initSampleData(listMahasiswa &l, listKomunitas &k, adrBST &root)
 {
     string nama[5] = {"rafidh", "neza", "andrian", "alin", "davin"};
@@ -49,8 +47,6 @@ void initSampleData(listMahasiswa &l, listKomunitas &k, adrBST &root)
     rebuildBST(root, l);
 }
 
-// I.S. Sembarang.
-// F.S. Menampilkan daftar pilihan menu utama ke layar.
 void tampilkanMenu()
 {
     cout << "\n==================== MENU KEANGGOTAAN UKM ====================" << endl;
@@ -75,8 +71,6 @@ void tampilkanMenu()
     cout << "Pilihan: ";
 }
 
-// I.S. Terdefinisi akar BST root.
-// F.S. Menjalankan submenu operasi BST (traversal, min/max, tinggi, jumlah node, cari, hapus).
 void menuBST(adrBST &root)
 {
     int sub = -1;
