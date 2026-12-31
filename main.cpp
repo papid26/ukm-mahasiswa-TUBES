@@ -71,7 +71,7 @@ void tampilkanMenu()
     cout << "Pilihan: ";
 }
 
-void menuBST(adrBST &root)
+void menuBST(adrBST &root, listMahasiswa l)
 {
     int sub = -1;
     while (sub != 0)
@@ -136,16 +136,27 @@ void menuBST(adrBST &root)
         else if (sub == 7)
         {
             int key;
-            cout << "Masukkan total poin (key) yang akan dihapus dari BST: ";
+            cout << "Masukkan total poin (key) yang akan dihapus: ";
             cin >> key;
-            if (searchBST(root, key) == nullptr)
+
+            adrBST hasil = searchBST(root, key);
+            if (hasil == nullptr)
             {
                 cout << "Node dengan total poin " << key << " tidak ditemukan." << endl;
             }
             else
             {
-                deleteNodeBST(root, key);
-                cout << "Node dengan total poin " << key << " berhasil dihapus dari BST." << endl;
+                
+                adrMahasiswa mhsTarget = hasil->mahasiswa;
+                string namaTarget = mhsTarget->info.nama;
+                string nimTarget = mhsTarget->info.nim;
+
+                deleteMahasiswaBST(root, mhsTarget, key);
+                deleteMahasiswa(l, nimTarget);
+
+                cout << "Node BST dan data mahasiswa " << namaTarget
+                     << " (NIM: " << nimTarget << ", Total Poin: " << key
+                     << ") berhasil dihapus dari BST dan MLL." << endl;
             }
         }
     }
@@ -411,7 +422,7 @@ int main()
         }
         else if (pilihan == 12)
         {
-            menuBST(root);
+            menuBST(root, l);
         }
         else if (pilihan == 13)
         {
